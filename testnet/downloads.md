@@ -98,8 +98,8 @@ instructions and confirm the testnet chain/network configuration before use.
 - **Ambient Weather:** connect through the website's **Connect a station** flow;
   see the [station quickstart](quickstart.md#an-ambient-weather-station-website).
   Enter provider credentials only in that form, never in a public issue.
-- **Phone as a station:** uses the Android app once the signed release is
-  available; follow the [phone steps](quickstart.md#a-phone-as-a-station-android-app-once-available).
+- **Phone as a station** uses the Android app. Follow the
+  [phone steps](quickstart.md#a-phone-as-a-station-android-app).
 - **Radio receivers (`rtl_433`):** experimental; not part of the website's
   self-service station connection flow.
 
@@ -120,11 +120,10 @@ for documentation and capability boundaries.
 
 ## Verify what you download
 
-Use GitHub Releases under the [wrfcoin organization](https://github.com/wrfcoin)
-and check the source commit and release notes. For the forthcoming Android
-release, download the signed APK and its accompanying `SHA256SUMS` from the same
-release; the same applies to the Windows installer and its `SHA256SUMS`. In the
-directory containing those files:
+For the Android APK and Windows installer, compare the file's SHA-256 with the
+value shown on [wrfcoin.com/downloads](https://wrfcoin.com/downloads). When a
+GitHub release includes a `SHA256SUMS` file, run this command from the directory
+containing the download and its checksum file.
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -146,6 +145,4 @@ not advertised as available here.
 If a checksum differs or a download seems suspicious, stop and email
 **security@wrfcoin.com**; see the [security policy](https://wrfcoin.com/security).
 
-*Status checked 2026-10-31. Linux and macOS platform status comes from the join
-guide; the Windows preview installer is unsigned and Android publication remains
-pending as described above.*
+*Linux and macOS platform status comes from the join guide.*
