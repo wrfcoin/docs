@@ -6,7 +6,7 @@ For the forecaster workflow and its current limits, read [Forecasting on the tes
 
 WRFCoin is a public blockchain for weather data. Personal weather stations and phones contribute observations, forecasts are published against them, and the chain rewards the contributions it can verify. The public testnet opened on **2026-10-22**.
 
-> **This is a test network.** It may be reset without notice. Balances and tokens have no monetary value. No migration to a mainnet is promised or implied. The network is deliberately attacked on a schedule as part of testing, so use only disposable test assets. Nobody on the team will ever ask for your recovery words or your station's API keys.
+> **This is a test network.** Testnet WRF has no monetary value. The network may reset without notice. No migration to a mainnet is promised or implied. Nobody on the team will ever ask for your recovery words or your station's API keys.
 
 This guide covers the website at **<https://wrfcoin.com>** and the Android app. Get the Android app from [wrfcoin.com/downloads](https://wrfcoin.com/downloads).
 
@@ -17,7 +17,9 @@ For software availability, platform status and checksum instructions, see
 
 ## 1. Get a wallet
 
-You need one wallet. Create it on the website or in the Android app, then keep using the same wallet everywhere. A wallet is a 12-word recovery phrase; the words are the wallet. Write them down, in order, somewhere offline and private. Anyone who has them can spend from the wallet, and nobody can restore a wallet for you without them.
+**To connect a station or submit a forecast, choose the 12-word wallet.** Passkey wallets cannot earn station rewards or sign forecasts yet.
+
+Create a 12-word wallet on the website or in the Android app, then use the same wallet in both. Write the recovery words down in order and keep them offline and private. Anyone with the words can spend from the wallet, and nobody can restore it for you if you lose them.
 
 ### On the website
 
@@ -31,7 +33,7 @@ Clearing the browser's site data removes the browser copy. That is fine as long 
 
 ### In the Android app
 
-The app turns a phone with a barometer into a weather station as well as holding a wallet. Download the APK from [wrfcoin.com/downloads](https://wrfcoin.com/downloads) and check its SHA-256 checksum against the one shown on that page before installing (see [Get the software](downloads.md#verify-what-you-download)). Install only builds linked from <https://wrfcoin.com>.
+The app holds a wallet and turns a phone with a barometer into a weather station. The signed Android APK is available on [wrfcoin.com/downloads](https://wrfcoin.com/downloads). Check its SHA-256 checksum against the one shown on that page before installing. See [Get the software](downloads.md#verify-what-you-download) for instructions.
 
 1. Open **Earnings → Create Wallet → Generate Wallet**. Write down the 12 recovery words in order, tap **I've written it down**, complete the word checks, then **Complete Setup**.
 2. If you already have a wallet, choose **Import / Restore Wallet** and check that the restored address matches the one you saved.
@@ -41,14 +43,10 @@ Do not uninstall the app, or clear the browser, until the recovery words and the
 
 ## 2. Get test tokens from the faucet
 
-The faucet gives testnet WRF so you can try transactions. Follow the currently displayed amount, cooldown and per-wallet/shared caps; old-chain limits do not establish the new service policy. A pending request is not a confirmed payment. Testnet WRF has no monetary value.
-
-The proposed one-time grant pays **250.36 WRF to the bond owner account**, requested with a claim signed by your node's bond server key. The owner must then submit the bond Deposit; the faucet does not escrow the grant or force the Deposit. It is **OFF until announced**. See the deployed flow for availability and current limits; this guide does not verify deployment or invent a claim endpoint. Recheck against the merged faucet implementation before publication. The ordinary wallet faucet is a separate flow.
-
-During launch week, request the bond grant from the operator by opening a **Node operator help** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose); there is no self-serve bond-grant route this week.
+If the faucet is funded, you can claim testnet WRF to try transactions. Follow the limits and cooldown shown by the faucet. Check your wallet for confirmation if a request is pending.
 
 - **Website:** on the **Get started** page, scroll to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
-- **Android app (once available):** open **Earnings → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
+- **Android app:** open **Earnings → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
 
 Keep the transaction hash the faucet returns in case you need support. If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
 
@@ -66,13 +64,13 @@ Transfers are transparent (sender, recipient and amount are visible on chain) an
 
 There are two ways to contribute weather data today.
 
-### A phone as a station (Android app, once available)
+### A phone as a station (Android app)
 
 1. In the app, open **Collect → Privacy center** (the shield icon in the top bar). Enable sensor and approximate-location consent and grant the location permission Android asks for.
 2. Switch **Collection Paused** off so it reads **Collecting Data**, then collect a first reading from the **Collect** screen and approve the wallet request.
 3. **Sync Progress & Rewards** shows readings synced to the network. Registration, upload, acceptance, attestation and payment are separate stages; a synced reading has not necessarily earned anything yet.
 
-Saved readings expire, so keep the phone connected and let it sync. If the app removes earlier saved readings, they were not eligible; collect again.
+The registrar automatically registers eligible new phone stations on chain after a hold. Check the registration status in the app. The app removes readings collected before activation. Keep the phone connected so new readings can sync once the station is active.
 
 ### An Ambient Weather station (website)
 
@@ -80,6 +78,8 @@ Saved readings expire, so keep the phone connected and let it sync. If the app r
 2. Choose the **Ambient Weather** provider and enter your **Ambient API Key** and **Ambient Application Key** in that form only. Never paste them into an issue, a chat or an email. The page reports **Your keys are valid.** when they verify.
 3. If your Ambient account has more than one station, the page lists each one with its name and MAC address: pick the one to connect. Check the device name and MAC on the next step, give the station a public name with no personal details, and choose **Confirm & register**. Keep the station ID. A station listed without a MAC cannot be connected, and one already registered by another wallet is refused.
 4. The station page then shows reward progress: observations received, attested, and rewarded.
+
+The project registers website stations on chain in batches. Your station becomes eligible to earn after on-chain registration.
 
 Station readings, quality and earnings are public. Anyone can see a registered station on the **Weather map** and **Explore** pages, identified by its public alias (`st_` plus 12 hex characters) with its coordinates rounded to 0.1 degrees. Choose a neutral station name.
 
@@ -97,9 +97,10 @@ Everything on these pages is readable without a wallet:
 - **Explore** and **Block explorer:** stations, the latest blocks and network activity.
 - **Search:** find a block, transaction, address or station.
 - **Leaderboard:** top contributors and what they have earned on chain.
-- **Governance:** testnet proposals. Advisory voting is available once it is switched on for the network: a wallet can then propose a short text and vote for or against. Each wallet that held at least 1 WRF when a proposal was made gets one vote, so results count wallets, not people. A passed advisory proposal is recorded only; nothing it says is carried out, and parameter proposals stay off.
+- **Governance** shows testnet proposals.
 - **Forecast:** current conditions and a 7-day forecast for a place.
-- **Make a forecast:** a practice forecast in the browser, at [wrfcoin.com/forecast/new](https://wrfcoin.com/forecast/new). See [Forecasting on the testnet](forecasting.md#in-the-browser-practice-forecast).
+
+When browser submissions are open, use your 12-word wallet to [make a practice forecast](https://wrfcoin.com/forecast/new). Practice forecasts are unpaid. See [Forecasting on the testnet](forecasting.md#in-the-browser-practice-forecast).
 
 The **Terms**, **Privacy**, **API terms** and **Security** pages, linked from the bottom of the home page, are the rules of the testnet. Read them before you depend on anything here.
 
@@ -107,7 +108,11 @@ The **Terms**, **Privacy**, **API terms** and **Security** pages, linked from th
 
 You do **not** need a node to hold a wallet or connect a station. Node operators run a **sync-only full node**: it syncs from genesis by default (a matching snapshot is optional), follows the chain from the network's peers, keeps a full copy of the blocks, serves a local API, and can submit transactions. It does not produce blocks; block production on the testnet is done by the team's registered producer nodes, so a sync node cannot fork the network and has no signing keys to protect.
 
-What it takes: a computer that stays on (a Linux box, a Mac or an old laptop with about 8 GB of RAM), Docker with Compose v2, and a clone of [wrfcoin/infra](https://github.com/wrfcoin/infra) and [wrfcoin/core4](https://github.com/wrfcoin/core4) side by side. The node image is built from source on your machine; the first build takes 10 to 40 minutes. The join script in `infra/testnet/` writes a local configuration, pins the node to chain ID **888**, network **testnet**, and starts a full sync. A snapshot is optional on the fresh chain. Check that your node reports the published genesis hash `553a3758386d9631037d7469686acb4a121ced81dcf5cde256e2d05667c5f332` (with a `0x` prefix) before relying on it. The seed is `/dns4/seed.wrfcoin.com/tcp/9000`. Plan **250.36 WRF** for bond funding and lifecycle fees; the one-time bond grant above is conditional on service availability.
+On **Windows**, get the native **Preview 11** installer for 64-bit Windows 10 or 11 from [wrfcoin.com/downloads](https://wrfcoin.com/downloads). It runs without WSL, Docker or administrator rights. The installer is unsigned, so SmartScreen warns before it runs. [Check the SHA-256](downloads.md#verify-what-you-download) before opening it.
+
+On **Linux or macOS**, use a computer that stays on with about 8 GB of RAM and Docker with Compose v2. Follow the [sync-node join guide](https://github.com/wrfcoin/infra/blob/main/testnet/JOIN_TESTNET.md). The first build takes 10 to 40 minutes.
+
+Running a sync node earns no testnet WRF. Check that your node reports chain ID **888** and genesis hash `0x553a3758386d9631037d7469686acb4a121ced81dcf5cde256e2d05667c5f332`.
 
 The public bootstrap is `/dns4/seed.wrfcoin.com/tcp/9000`. Verify the published chain 888 pins before joining. For peering trouble or an operator-provided fallback, open a **Node operator help** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). A snapshot is optional; verify its chain, genesis and manifest before use.
 
@@ -130,11 +135,6 @@ in the Windows preview installer; a Docker node serves it once its locally built
 image includes it. Read [what each panel means](node-status.md), including which
 host values need an operator token.
 
-On **Windows**, use the native
-[preview installer](downloads.md#windows-node--preview-installer) instead of
-Docker: no WSL, no Docker and no administrator rights. It is an unsigned testnet
-preview, so SmartScreen warns before it runs; check the SHA-256 first.
-
 For Prometheus, the node exposes `GET /metrics` on its local API, subject to its
 configured access controls. Keep that API local; do not expose it publicly to
 view the dashboard.
@@ -153,4 +153,4 @@ If a page shows *unavailable*, *pending*, *loading* or a blank value, the site d
 
 ---
 
-*Last reviewed 2026-10-19 against the live website and the public repositories. The dated [status matrix](../STATUS.md) is authoritative for what is implemented versus planned.*
+*Last reviewed 2026-12-10. See the [status matrix](../STATUS.md) for implementation status.*
