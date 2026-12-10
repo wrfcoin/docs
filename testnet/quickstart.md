@@ -41,6 +41,10 @@ The app holds a wallet and turns a phone with a barometer into a weather station
 
 Do not uninstall the app, or clear the browser, until the recovery words and the address are written down.
 
+### Post-quantum account upgrade: station owners, please wait
+
+Once the post-quantum upgrade is active on the testnet, the wallet page on the website offers **Upgrade to Post-Quantum** for 12-word wallets. If your wallet owns a weather station, wait before upgrading: managing stations (transfer, relay key, recovery) with an upgraded account is coming in a later release. Wallets without a station can upgrade when it appears.
+
 ## 2. Get test tokens from the faucet
 
 If the faucet is funded, you can claim testnet WRF to try transactions. Follow the limits and cooldown shown by the faucet. Check your wallet for confirmation if a request is pending.
