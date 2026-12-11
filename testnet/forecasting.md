@@ -33,7 +33,12 @@ The kit's [README](https://github.com/wrfcoin/core4/blob/main/tools/forecast-kit
 
 The kit fetches observations, predicts, and writes files plus **validate-only** CLI commands; it does not submit transactions. The wallet owner decides whether to submit each commit and reveal. Source preparation, transaction acceptance, finalization and credited rewards are separate outcomes.
 
-**Forecast pay is not accuracy-based yet.** When a revealed forecast is paid today, its size comes from one of two things: a score receipt signed by an authorized oracle and attached to the forecast, or, without a valid receipt, a fixed formula on the forecast file's shape. The chain checks the receipt's signature, not how the score was worked out, and nothing on chain compares the forecast with the weather that happened. Receipts also need the receipt signer deployed with an authorized oracle key and a scoring policy; signer source alone does not establish that service. Accuracy-scored forecast pay, computed on chain from later observations, is planned for a later node release. None of this is a guarantee of payment.
+**Forecast pay is not accuracy-based yet.** A paid forecast's reward is the block's contribution budget scaled by a *skill* value, the oracles' confidence in the forecast, and reward multipliers. Today the skill value comes from one of two places:
+
+- an **oracle score receipt**: a skill score signed by an authorized oracle and attached to the reveal. The chain checks the signature and that it matches this forecast, not how the score was worked out;
+- without a valid score receipt, a **fixed formula on the forecast file**: a higher base when an attached *compute receipt* matches the forecast output (a separate thing from a score receipt), a lower one without it, plus small amounts for the number of variables and the lead time. If an attached compute receipt does not match, a low fixed baseline skill is used instead.
+
+Neither path compares the forecast with the weather that happened. Score receipts also need the receipt signer deployed with an authorized oracle key and a scoring policy; signer source alone does not establish that service. Accuracy-scored forecast pay, computed on chain from later observations, is planned for a later node release. None of this is a guarantee of payment.
 
 Stations lacking humidity cannot supply truth for a three-variable learned forecast: predictions can fall back to the variables present, but scoring only those reported variables is **pending** integration and validation, not a shipped payout promise.
 
