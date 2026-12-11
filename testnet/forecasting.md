@@ -33,7 +33,7 @@ The kit's [README](https://github.com/wrfcoin/core4/blob/main/tools/forecast-kit
 
 The kit fetches observations, predicts, and writes files plus **validate-only** CLI commands; it does not submit transactions. The wallet owner decides whether to submit each commit and reveal. Source preparation, transaction acceptance, finalization and credited rewards are separate outcomes.
 
-Above-baseline receipts need the receipt signer deployed with an authorized oracle key and a scoring policy; signer source alone does not establish that service. Without an accepted receipt, consensus uses baseline forecast skill **0.1**, not a guarantee of payment.
+**Forecast pay is not accuracy-based yet.** When a revealed forecast is paid today, its size comes from one of two things: a score receipt signed by an authorized oracle and attached to the forecast, or, without a valid receipt, a fixed formula on the forecast file's shape. The chain checks the receipt's signature, not how the score was worked out, and nothing on chain compares the forecast with the weather that happened. Receipts also need the receipt signer deployed with an authorized oracle key and a scoring policy; signer source alone does not establish that service. Accuracy-scored forecast pay, computed on chain from later observations, is planned for a later node release. None of this is a guarantee of payment.
 
 Stations lacking humidity cannot supply truth for a three-variable learned forecast: predictions can fall back to the variables present, but scoring only those reported variables is **pending** integration and validation, not a shipped payout promise.
 
