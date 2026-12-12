@@ -12,7 +12,7 @@ WRF is the utility token of the Wrfcoin network. It is **not** a security and is
 
 ### What WRF does
 
-**Reward currency for verifiable work.** Every action the network values — submitting validated environmental data, running accurate forecasts, validating others' work — is paid in WRF. This is the bulk of WRF flow.
+**Reward currency for verifiable work.** Every action the network values — submitting validated environmental data, publishing forecasts, validating others' work — is paid in WRF. (On the testnet today, the chain does not check forecast accuracy itself: it pays on an oracle-signed skill score or a fixed formula on the forecast manifest. On-chain accuracy-scored forecast pay is planned for a later release.) This is the bulk of WRF flow.
 
 **PLANNED — stake for validators.** The target design requires validator stake
 and slashes bad behavior. The current environmental-data path enforces only part
