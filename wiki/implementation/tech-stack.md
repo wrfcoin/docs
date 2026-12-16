@@ -6,15 +6,15 @@ status: active
 sources:
   - path: whitepaper/06-tech-stack.md
     kind: repo
-    last_seen: 2026-09-20
+    last_seen: 2026-12-16
 crosslinks: [protocol/architecture, protocol/proof-of-publication, release/testnet-roadmap]
 open_questions:
-  - "What evidence gates any future post-quantum migration?"
+  - "What evidence gates moving more roles to hybrid signatures?"
   - "Which checks are required and non-vacuous for each release?"
 answers_filed: []
-last_ingest: 2026-09-20
-last_lint: 2026-09-20
-review_due: 2026-12-20
+last_ingest: 2026-12-16
+last_lint: 2026-12-16
+review_due: 2027-03-16
 tags: [implementation, rust, cryptography, libp2p]
 ---
 
@@ -34,7 +34,12 @@ Legacy secp256k1 addresses are receive-only. Clients, not the backend, sign.
 
 ## Boundaries
 
-Post-quantum cryptography, active L2s, and mainnet operations remain planned.
+Supported accounts can opt in to a hybrid key; their transactions then need
+both an Ed25519 and an ML-DSA signature. Other accounts and roles can still use
+classical signatures, and both keys come from one recovery phrase.
+Ordinary transfers are public, and the node refuses private transaction types.
+
+Active L2s and mainnet operations remain planned.
 The application-layer DeFi direction is read/quote-only and simulated; it is
 not an L1 consensus primitive and cannot move balances.
 

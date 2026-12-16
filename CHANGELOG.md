@@ -4,6 +4,11 @@ Notable user-visible documentation changes are grouped by release.
 
 ## [Unreleased]
 
+### Changed
+
+- Tech stack and quickstart now say what opt-in hybrid signatures cover, that
+  both keys come from one recovery phrase, and what is public on the chain.
+
 ## 2026-10-22 public testnet launch
 
 ### Added
