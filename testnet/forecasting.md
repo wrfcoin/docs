@@ -6,15 +6,38 @@ Testnet tokens have no monetary value, and the network may reset. Read the [quic
 
 ## In the browser: practice forecast
 
-You don't need the kit for a practice forecast. Open
-[wrfcoin.com/forecast/new](https://wrfcoin.com/forecast/new). When forecasts are
-open, sign in with a 12-word wallet, choose a station, a variable and a lead
-time, check the suggested value (change it if you expect something else) and
-submit. One forecast counts per station, lead time and UTC day. Passkey wallets
-can't sign a forecast yet. The score is a practice score: nothing is paid for
-it. If the page says forecasts are not open or unavailable, try again later.
+**Practice only, unpaid.** Open [Make a forecast](https://wrfcoin.com/forecast/new)
+and check that the network label says **Testnet**. If forecasts are closed or
+unavailable, wait and check again later.
 
-The kit below is a separate workflow for running your own model.
+1. Sign in with a wallet that uses **12 or 24 recovery words**. New browser wallets
+   default to 24. Keep your existing words unchanged. The forecast form needs only
+   your wallet password. Never enter recovery words on that form or send them to support.
+2. Passkey wallets cannot sign a forecast yet. If you only have a passkey, you can
+   add a separate phrase wallet where offered. Switching signs you out of the
+   passkey session and leaves the passkey wallet intact.
+3. Choose a station, variable and lead time. Review or edit the suggested value,
+   then choose **Sign and submit**. One forecast counts per station, lead time
+   and UTC day. Check your forecast history before trying again if you
+   [cannot confirm submission](quickstart.md#7-where-to-get-help).
+
+## Read a forecast report
+
+The **Weekly activity** view on `/competitions` counts scored station forecasts.
+For six-hour airport temperature results, choose **Forecast accuracy** where
+available. Select **Open report** for a public WRFComp `wrfcomp-accuracy-v1`
+JSON file, or **View synthetic example** to explore fictional rounds. The
+viewer reads the file locally. Keep private entries and receipts out.
+
+Compare mean absolute error (MAE) with the baseline on the same airport and
+target pairs. Positive bias means forecasts were too warm on average. Held
+rounds and missed invitations have no scores. **People** includes manual edits
+under opt-in aliases. **Models** shows unedited results by release. Each award
+column is a separate simulation. No WRF is paid.
+
+The viewer displays the supplied results and evidence hashes. Independent
+verification requires the original evidence and a separate witness. The kit
+below is a separate workflow for running your own model.
 
 ## Installation
 
