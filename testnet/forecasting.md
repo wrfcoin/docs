@@ -21,7 +21,23 @@ unavailable, wait and check again later.
    and UTC day. Check your forecast history before trying again if you
    [cannot confirm submission](quickstart.md#7-where-to-get-help).
 
-The kit below is a separate workflow for running your own model.
+## Read a forecast report
+
+The **Weekly activity** view on `/competitions` counts scored station forecasts.
+For six-hour airport temperature results, choose **Forecast accuracy** where
+available. Select **Open report** for a public WRFComp `wrfcomp-accuracy-v1`
+JSON file, or **View synthetic example** to explore fictional rounds. The
+viewer reads the file locally. Keep private entries and receipts out.
+
+Compare mean absolute error (MAE) with the baseline on the same airport and
+target pairs. Positive bias means forecasts were too warm on average. Held
+rounds and missed invitations have no scores. **People** includes manual edits
+under opt-in aliases. **Models** shows unedited results by release. Each award
+column is a separate simulation. No WRF is paid.
+
+The viewer displays the supplied results and evidence hashes. Independent
+verification requires the original evidence and a separate witness. The kit
+below is a separate workflow for running your own model.
 
 ## Installation
 
