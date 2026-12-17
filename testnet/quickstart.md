@@ -163,8 +163,8 @@ Check the network label first. If it is missing or the wallet and receipt show d
 
 ## What "unavailable" means
 
-If a page shows *unavailable*, *pending*, *loading* or a blank value, the site does not have confirmed data for that item right now. It does not mean your balance is zero or that an operation failed. Wait and use the page's refresh or retry action. Do not create a second wallet or repeat a pending claim to work around it.
+If a page shows *unavailable*, *pending*, *loading* or a blank value, the site does not have confirmed data for that item right now. It does not mean your balance is zero or that an operation failed. Refresh the status only. Do not create a second wallet or repeat a pending claim to work around it.
 
 ---
 
-*Last reviewed 2026-12-10. See the [status matrix](../STATUS.md) for implementation status.*
+*Last reviewed 2026-12-10. Forecast and help guidance updated 2026-12-17. See the [status matrix](../STATUS.md) for implementation status.*
