@@ -6,13 +6,20 @@ Testnet tokens have no monetary value, and the network may reset. Read the [quic
 
 ## In the browser: practice forecast
 
-You don't need the kit for a practice forecast. Open
-[wrfcoin.com/forecast/new](https://wrfcoin.com/forecast/new). When forecasts are
-open, sign in with a 12-word wallet, choose a station, a variable and a lead
-time, check the suggested value (change it if you expect something else) and
-submit. One forecast counts per station, lead time and UTC day. Passkey wallets
-can't sign a forecast yet. The score is a practice score: nothing is paid for
-it. If the page says forecasts are not open or unavailable, try again later.
+**Practice only, unpaid.** Open [Make a forecast](https://wrfcoin.com/forecast/new)
+and check that the network label says **Testnet**. If forecasts are closed or
+unavailable, wait and check again later.
+
+1. Sign in with a wallet that uses **12 or 24 recovery words**. New browser wallets
+   default to 24. Keep your existing words unchanged. The forecast form needs only
+   your wallet password. Never enter recovery words on that form or send them to support.
+2. Passkey wallets cannot sign a forecast yet. If you only have a passkey, you can
+   add a separate phrase wallet where offered. Switching signs you out of the
+   passkey session and leaves the passkey wallet intact.
+3. Choose a station, variable and lead time. Review or edit the suggested value,
+   then choose **Sign and submit**. One forecast counts per station, lead time
+   and UTC day. Check your forecast history before trying again if you
+   [cannot confirm submission](quickstart.md#7-where-to-get-help).
 
 The kit below is a separate workflow for running your own model.
 

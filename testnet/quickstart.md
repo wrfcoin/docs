@@ -17,7 +17,7 @@ For software availability, platform status and checksum instructions, see
 
 ## 1. Get a wallet
 
-**To connect a station or submit a forecast, choose a wallet with recovery words.** Passkey wallets cannot earn station rewards or sign forecasts yet.
+**To connect a station or submit a forecast, choose a wallet with recovery words.** Passkey wallets cannot earn station rewards or sign forecasts yet. [Browser practice forecasts](forecasting.md) are unpaid and work with 12 or 24 recovery words. The browser recommends 24 for new wallets.
 
 Create a wallet with recovery words on the website or in the Android app, then use the same wallet in both. Write the recovery words down in order and keep them offline and private. Anyone with the words can spend from the wallet, and nobody can restore it for you if you lose them.
 
@@ -147,11 +147,19 @@ view the dashboard.
 
 ## 7. Where to get help
 
-- **Questions, problems and bug reports:** open an issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). There are templates for wallet help, faucet help, station connection help, node operator help, bug reports and feature requests. Include what you did, what you expected, what happened (the exact message), and the app version or page. A public wallet address, transaction hash or station ID is optional.
+Check the network label first. If it is missing or the wallet and receipt show different networks, stop. Check activity on the original network. Testnet balances stay on Testnet. An unavailable balance is unknown.
+
+| What you see | What to do |
+| --- | --- |
+| Missing receipt or pending transfer | Keep any confirmation privately and refresh activity. Inclusion can precede finality. Do not send again while the outcome is unknown. |
+| Pending upload | Check the last accepted reading and the station connection. Registration, upload, acceptance and any credit are separate. Leave the registration in place. |
+| Failed action | Identify which step failed. Check history and the error code before retrying. A failed status check leaves the original outcome unknown. Retry only after confirming rejection and correcting the cause. |
+
+- Use the [public Testnet tracker](https://github.com/wrfcoin/testnet-support/issues/new/choose) for general Testnet issues only. Mainnet support is unconfirmed. Share only the network, app version, approximate time, affected screen and a non-sensitive error code. Omit addresses, receipts, transaction hashes, station IDs and screenshots.
 - **Security problems:** email **security@wrfcoin.com** instead of opening a public issue. The policy is at <https://wrfcoin.com/security>. No bug bounty is promised.
 - **Documentation:** [wrfcoin/docs](https://github.com/wrfcoin/docs), starting with [Implementation status](../STATUS.md) for what is implemented, partial and planned.
 
-**Never share** your recovery words, private keys, browser password, station API keys, access tokens, precise location, or screenshots that show any of these. Nobody who is helping you needs them.
+**Never share** your recovery words, private keys, passwords, PINs, authentication codes, station credentials, access tokens, precise location, or screenshots that show any of these. Nobody who is helping you needs them.
 
 ## What "unavailable" means
 
