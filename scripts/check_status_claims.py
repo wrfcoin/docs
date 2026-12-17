@@ -21,10 +21,11 @@ REQUIRED = {
     "testnet/quickstart.md": ("The upgrade cannot be undone", "not a second backup"),
 }
 PROHIBITED = {
+    "testnet/quickstart.md": ("same 12 recovery words", "12-word wallet", "the 12 words", "the 12 recovery words"),
     "STATUS.md": ("Bech32", "Design intent only. The representation work"),
     "whitepaper/04-consensus.md": ("validator or contributor stake is currently at\nrisk",),
     "whitepaper/05-tokenomics.md": ("Bad behavior is slashed.",),
-    "whitepaper/06-tech-stack.md": ("Bech32", "Post-quantum cryptography, active L2s", "Post-quantum schemes\nremain under evaluation"),
+    "whitepaper/06-tech-stack.md": ("same 12 recovery words", "Bech32", "Post-quantum cryptography, active L2s", "Post-quantum schemes\nremain under evaluation"),
     "wiki/implementation/tech-stack.md": ("Post-quantum cryptography, active L2s",),
     "whitepaper/07-roadmap.md": ("minimal TCP; libp2p planned", "**Testnet target:**", "Bech32"),
     "wiki/index.md": ("qmd query", "qmd search", "qmd get"),

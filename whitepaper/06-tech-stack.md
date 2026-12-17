@@ -38,7 +38,7 @@ the algorithm in [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
 
 - It is opt-in. Other accounts, and other roles on the network, can still use
   classical Ed25519 signatures. The chain as a whole is not quantum-resistant.
-- Both keys come from the same 12 recovery words. Two signatures are not two
+- Both keys come from the same recovery words. Two signatures are not two
   separate backups.
 - It protects signatures only. It does not hide anything and says nothing about
   the confidentiality of network traffic.
