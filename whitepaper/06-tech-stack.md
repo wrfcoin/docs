@@ -1,8 +1,10 @@
 # 6. Tech stack
 
-> **Status as of 2026-09.** Rust, ed25519 wallet signing, the native-chain node,
-> and libp2p networking are implemented. Post-quantum cryptography, active L2s,
-> and production/mainnet operations remain planned. See
+> **Status as of 2026-12.** Rust, ed25519 wallet signing, the native-chain node,
+> and libp2p networking are implemented. Opt-in hybrid (post-quantum) account
+> signatures are implemented; the test network switches them on at a scheduled
+> block height.
+> Active L2s and production/mainnet operations remain planned. See
 > [Implementation status](../STATUS.md).
 
 ## Rust workspace
@@ -26,8 +28,28 @@ Addresses are `0x` plus the first 20 bytes of SHA3-256(public key). Legacy
 secp256k1 addresses are receive-only. Clients sign transactions; the backend
 does not custody wallet keys.
 
-This is pinned by a byte-identical cross-client fixture. Post-quantum schemes
-remain under evaluation and are **PLANNED**, not part of today's wallet claim.
+This is pinned by a byte-identical cross-client fixture.
+
+### Hybrid signatures: what they cover
+
+A supported account can opt in to a hybrid key. Once the rule is active, that
+account's transactions need both an Ed25519 and an ML-DSA signature (ML-DSA is
+the algorithm in [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
+
+- It is opt-in. Other accounts, and other roles on the network, can still use
+  classical Ed25519 signatures. The chain as a whole is not quantum-resistant.
+- Both keys come from the same recovery words. Two signatures are not two
+  separate backups.
+- It protects signatures only. It does not hide anything and says nothing about
+  the confidentiality of network traffic.
+- The code is tested against published ML-DSA test vectors. That is not a FIPS
+  validation or an independent audit.
+
+### What is public
+
+Ordinary transfers are public: sender, recipient, amount and balance are visible
+to anyone, permanently. So are station readings, quality and earnings. The node
+refuses private transaction types.
 
 ## P2P networking
 

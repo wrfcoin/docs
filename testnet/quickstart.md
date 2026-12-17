@@ -17,16 +17,16 @@ For software availability, platform status and checksum instructions, see
 
 ## 1. Get a wallet
 
-**To connect a station or submit a forecast, choose the 12-word wallet.** Passkey wallets cannot earn station rewards or sign forecasts yet.
+**To connect a station or submit a forecast, choose a wallet with recovery words.** Passkey wallets cannot earn station rewards or sign forecasts yet.
 
-Create a 12-word wallet on the website or in the Android app, then use the same wallet in both. Write the recovery words down in order and keep them offline and private. Anyone with the words can spend from the wallet, and nobody can restore it for you if you lose them.
+Create a wallet with recovery words on the website or in the Android app, then use the same wallet in both. Write the recovery words down in order and keep them offline and private. Anyone with the words can spend from the wallet, and nobody can restore it for you if you lose them.
 
 ### On the website
 
 1. Open <https://wrfcoin.com> and choose **Get started** from the menu.
 2. Choose **Create New Wallet**, or **Import Recovery Phrase** if you already have a wallet from the app.
 3. Set a **Browser password** (at least 8 characters) and confirm it. This password only encrypts the copy kept in this browser; it is not part of your recovery phrase and cannot recover the wallet if you lose the words.
-4. **Back up your recovery words.** Write down the 12 words, confirm you have stored them outside the browser, and complete the word check.
+4. **Back up your recovery words.** Write down every word in order, confirm you have stored them outside the browser, and complete the word check.
 5. Choose **Save and Connect Wallet**. Next time, **Unlock Wallet** with your browser password.
 
 Clearing the browser's site data removes the browser copy. That is fine as long as you have your words: import them again.
@@ -35,7 +35,7 @@ Clearing the browser's site data removes the browser copy. That is fine as long 
 
 The app holds a wallet and turns a phone with a barometer into a weather station. The signed Android APK is available on [wrfcoin.com/downloads](https://wrfcoin.com/downloads). Check its SHA-256 checksum against the one shown on that page before installing. See [Get the software](downloads.md#verify-what-you-download) for instructions.
 
-1. Open **Earnings → Create Wallet → Generate Wallet**. Write down the 12 recovery words in order, tap **I've written it down**, complete the word checks, then **Complete Setup**.
+1. Open **Earnings → Create Wallet → Generate Wallet**. Write down all the recovery words in order, tap **I've written it down**, complete the word checks, then **Complete Setup**.
 2. If you already have a wallet, choose **Import / Restore Wallet** and check that the restored address matches the one you saved.
 3. Approve wallet requests locally with your fingerprint or PIN when the app asks.
 
@@ -43,7 +43,9 @@ Do not uninstall the app, or clear the browser, until the recovery words and the
 
 ### Post-quantum account upgrade: station owners, please wait
 
-Once the post-quantum upgrade is active on the testnet, the wallet page on the website offers **Upgrade to Post-Quantum** for 12-word wallets. If your wallet owns a weather station, wait before upgrading: managing stations (transfer, relay key, recovery) with an upgraded account is coming in a later release. Wallets without a station can upgrade when it appears.
+Once the post-quantum upgrade is active on the testnet, the wallet page on the website offers **Upgrade to Post-Quantum** for wallets with recovery words. If your wallet owns a weather station, wait before upgrading: managing stations (transfer, relay key, recovery) with an upgraded account is coming in a later release. Wallets without a station can upgrade when it appears.
+
+The upgrade cannot be undone. Afterwards the account signs with two keys, and both come from the same recovery words, so it is not a second backup. Before you upgrade, check that you can restore the wallet from your written words.
 
 ## 2. Get test tokens from the faucet
 
@@ -104,7 +106,7 @@ Everything on these pages is readable without a wallet:
 - **Governance** shows testnet proposals.
 - **Forecast:** current conditions and a 7-day forecast for a place.
 
-When browser submissions are open, use your 12-word wallet to [make a practice forecast](https://wrfcoin.com/forecast/new). Practice forecasts are unpaid. See [Forecasting on the testnet](forecasting.md#in-the-browser-practice-forecast).
+When browser submissions are open, use your wallet with recovery words to [make a practice forecast](https://wrfcoin.com/forecast/new). Practice forecasts are unpaid. See [Forecasting on the testnet](forecasting.md#in-the-browser-practice-forecast).
 
 The **Terms**, **Privacy**, **API terms** and **Security** pages, linked from the bottom of the home page, are the rules of the testnet. Read them before you depend on anything here.
 

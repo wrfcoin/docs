@@ -1,6 +1,6 @@
 {
   "schema": "wrfcoin-wiki-manifest-v1",
-  "generated_at": "2026-10-18T23:47:20+00:00",
+  "generated_at": "2026-12-16T20:48:00+00:00",
   "wiki_root": "wiki",
   "entries": [
     {
@@ -21,7 +21,7 @@
       "wiki_path": "implementation/tech-stack.md",
       "source_count": 1,
       "open_questions": 2,
-      "last_updated": "2026-09-20"
+      "last_updated": "2026-12-16"
     },
     {
       "slug": "index",
