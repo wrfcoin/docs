@@ -36,8 +36,8 @@ Start with the [quickstart](https://github.com/wrfcoin/docs/blob/main/testnet/qu
 | [defi-protocols](https://github.com/wrfcoin/defi-protocols) | Rust DeFi protocol crates (lending, AMM, yield, liquid staking) and a read-only quote service; simulator only, it moves no balances. |
 | [storage-providers](https://github.com/wrfcoin/storage-providers) | Rust storage clients and tiering libraries; the testnet profile uses a self-hosted IPFS node. |
 | [oracle-reference](https://github.com/wrfcoin/oracle-reference) | Independent reference-verification service for the oracle: serves gridded reference weather values from public model and observation datasets. |
-| [meteo-types](https://github.com/wrfcoin/meteo-types) | Canonical Rust types for meteorological observations, kept for reference; the node compiles its own copy inside core4. |
-| [forecast-score](https://github.com/wrfcoin/forecast-score) | Forecast verification metrics (the standard scores used in numerical weather prediction); non-authoritative for chain scoring. |
+
+The standalone `meteo-types` and `forecast-score` repositories were archived in December 2026; their maintained copies are the `meteo-types/` and `forecast-score/` directories in core4.
 
 Most repositories are licensed under MIT or Apache-2.0 at your option; each repository's LICENSE file is authoritative.
 
