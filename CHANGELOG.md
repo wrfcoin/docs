@@ -6,6 +6,9 @@ Notable user-visible documentation changes are grouped by release.
 
 ### Changed
 
+- Quickstart: current names for the app's wallet, faucet and consent controls, both
+  website faucets, and the Windows preview offered on the downloads page. The
+  README links the public join guides and the support guide directly.
 - Tech stack and quickstart now say what opt-in hybrid signatures cover, that
   both keys come from one recovery phrase, and what is public on the chain.
 

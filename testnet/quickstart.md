@@ -23,7 +23,7 @@ Create a wallet with recovery words on the website or in the Android app, then u
 
 ### On the website
 
-1. Open <https://wrfcoin.com> and choose **Get started** from the menu.
+1. Open <https://wrfcoin.com> and choose **Get started** from the menu. If the page offers a passkey first, open **Advanced: a wallet with a recovery phrase** for station rewards or forecasting.
 2. Choose **Create New Wallet**, or **Import Recovery Phrase** if you already have a wallet from the app.
 3. Set a **Browser password** (at least 8 characters) and confirm it. This password only encrypts the copy kept in this browser; it is not part of your recovery phrase and cannot recover the wallet if you lose the words.
 4. **Back up your recovery words.** Write down every word in order, confirm you have stored them outside the browser, and complete the word check.
@@ -35,7 +35,7 @@ Clearing the browser's site data removes the browser copy. That is fine as long 
 
 The app holds a wallet and turns a phone with a barometer into a weather station. The signed Android APK is available on [wrfcoin.com/downloads](https://wrfcoin.com/downloads). Check its SHA-256 checksum against the one shown on that page before installing. See [Get the software](downloads.md#verify-what-you-download) for instructions.
 
-1. Open **Earnings → Create Wallet → Generate Wallet**. Write down all the recovery words in order, tap **I've written it down**, complete the word checks, then **Complete Setup**.
+1. Open **Wallet → Create Wallet → Generate Wallet**. Write down all the recovery words in order, tap **I've written it down**, complete the word checks, then **Complete Setup**.
 2. If you already have a wallet, choose **Import / Restore Wallet** and check that the restored address matches the one you saved.
 3. Approve wallet requests locally with your fingerprint or PIN when the app asks.
 
@@ -51,8 +51,9 @@ The upgrade cannot be undone. Afterwards the account signs with two keys, and bo
 
 If the faucet is funded, you can claim testnet WRF to try transactions. Follow the limits and cooldown shown by the faucet. Check your wallet for confirmation if a request is pending.
 
-- **Website:** on the **Get started** page, scroll to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
-- **Android app:** open **Earnings → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
+- **Website, passkey wallet:** open **Passkey wallet** from the menu and choose **Get test coins** there. You do not need a second wallet.
+- **Website, wallet with recovery words:** on the **Get started** page, scroll to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
+- **Android app:** open **Wallet → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
 
 Keep the transaction hash the faucet returns in case you need support. If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
 
@@ -72,8 +73,10 @@ There are two ways to contribute weather data today.
 
 ### A phone as a station (Android app)
 
-1. In the app, open **Collect → Privacy center** (the shield icon in the top bar). Enable sensor and approximate-location consent and grant the location permission Android asks for.
-2. Switch **Collection Paused** off so it reads **Collecting Data**, then collect a first reading from the **Collect** screen and approve the wallet request.
+Collecting needs a phone with a barometer. On a phone without one you can still use the wallet.
+
+1. In the app, open **Collect**. If a card asks for your consent, tap **Review**, enable sensor and approximate-location consent, and grant the location permission Android asks for. If there is no such card, consent is already given: go to the next step.
+2. Turn on the switch on the **Collection Paused** card. Its title then starts with **Collecting**. Tap **Collect Now** for a first reading and approve the wallet request.
 3. **Sync Progress & Rewards** shows readings synced to the network. Registration, upload, acceptance, attestation and payment are separate stages; a synced reading has not necessarily earned anything yet.
 
 The registrar automatically registers eligible new phone stations on chain after a hold. Check the registration status in the app. The app removes readings collected before activation. Keep the phone connected so new readings can sync once the station is active.
@@ -114,7 +117,7 @@ The **Terms**, **Privacy**, **API terms** and **Security** pages, linked from th
 
 You do **not** need a node to hold a wallet or connect a station. Node operators run a **sync-only full node**: it syncs from genesis by default (a matching snapshot is optional), follows the chain from the network's peers, keeps a full copy of the blocks, serves a local API, and can submit transactions. It does not produce blocks; block production on the testnet is done by the team's registered producer nodes, so a sync node cannot fork the network and has no signing keys to protect.
 
-On **Windows**, get the native **Preview 11** installer for 64-bit Windows 10 or 11 from [wrfcoin.com/downloads](https://wrfcoin.com/downloads). It runs without WSL, Docker or administrator rights. The installer is unsigned, so SmartScreen warns before it runs. [Check the SHA-256](downloads.md#verify-what-you-download) before opening it.
+On **Windows**, get the preview installer offered on [wrfcoin.com/downloads](https://wrfcoin.com/downloads), for 64-bit Windows 10 or 11, and follow the [Windows walkthrough](https://github.com/wrfcoin/frontend/blob/main/docs/windows-testnet-join.md). It runs without WSL, Docker or administrator rights. The installer is unsigned, so SmartScreen warns before it runs. [Check the SHA-256](downloads.md#verify-what-you-download) before opening it.
 
 On **Linux or macOS**, use a computer that stays on with about 8 GB of RAM and Docker with Compose v2. Follow the [sync-node join guide](https://github.com/wrfcoin/infra/blob/main/testnet/JOIN_TESTNET.md). The first build takes 10 to 40 minutes.
 
