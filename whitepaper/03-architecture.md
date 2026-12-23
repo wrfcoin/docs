@@ -16,7 +16,7 @@ Today's implemented environmental-data path is:
 5. The configured quorum determines whether the contribution is accepted.
 6. Reward state is recorded by the L1 state transition.
 
-The running private testnet uses one Proof-of-Publication L1. It does not route
+The running testnet uses one Proof-of-Publication L1. It does not route
 observations through an active DAG sidechain or settle activity from a rollup.
 The deployment can also trail current code, so an implemented route is not a
 claim that a public tester can reach it; consult [STATUS.md](../STATUS.md).

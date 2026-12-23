@@ -29,7 +29,7 @@ This wiki is the maintained knowledge layer for the WRFCoin protocol and its dev
 ## Status refresh (2026-09-20)
 
 The root [implementation-status matrix](../STATUS.md) is the first stop for
-current versus planned capabilities. Repository implementation, pinned private
+current versus planned capabilities. Repository implementation, pinned
 deployment state, and public reachability are separate claims.
 
 ## First-Pass Ingest (2026-05-18)
@@ -56,7 +56,7 @@ The wiki's first content pass is the seven whitepaper chapters plus two synthesi
 
 ### Release
 
-- [[release/testnet-roadmap]] — private deployment versus public reachability and capability gates.
+- [[release/testnet-roadmap]] — the public testnet, how to join, and capability gates.
 
 ### Synthesis
 

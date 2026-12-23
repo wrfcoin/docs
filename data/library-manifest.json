@@ -1,6 +1,6 @@
 {
   "schema": "wrfcoin-library-manifest-v2",
-  "generated_at": "2026-10-18 23:47 UTC",
+  "generated_at": "2026-12-23 04:34 UTC",
   "chapters": [
     {
       "slug": "01-vision",
@@ -32,7 +32,7 @@
       "title": "Architecture",
       "blurb": "Three-layer stack: L1 + rollups + data sidechains.",
       "path": "whitepaper/03-architecture.md",
-      "word_count": 512,
+      "word_count": 511,
       "open_questions": 0
     },
     {
@@ -43,7 +43,7 @@
       "title": "Consensus",
       "blurb": "Proof of Publication (PoPub).",
       "path": "whitepaper/04-consensus.md",
-      "word_count": 632,
+      "word_count": 631,
       "open_questions": 0
     },
     {
@@ -54,7 +54,7 @@
       "title": "Tokenomics",
       "blurb": "WRF token \u00b7 WRC-20 ecosystem standard.",
       "path": "whitepaper/05-tokenomics.md",
-      "word_count": 946,
+      "word_count": 985,
       "open_questions": 0
     },
     {
@@ -65,7 +65,7 @@
       "title": "Tech stack",
       "blurb": "Rust workspace \u00b7 ed25519 (SLIP-0010) \u00b7 BIP-39 \u00b7 0x SHA3-256 addresses.",
       "path": "whitepaper/06-tech-stack.md",
-      "word_count": 487,
+      "word_count": 647,
       "open_questions": 0
     },
     {
@@ -76,7 +76,7 @@
       "title": "Roadmap",
       "blurb": "Four phases \u00b7 testnet target mid-2026.",
       "path": "whitepaper/07-roadmap.md",
-      "word_count": 681,
+      "word_count": 692,
       "open_questions": 0
     }
   ],
@@ -87,7 +87,7 @@
     "stub": 0,
     "review_needed": 0,
     "sources": 15,
-    "open_questions": 23,
+    "open_questions": 22,
     "path_hint": "wiki"
   },
   "repos": [],
@@ -102,7 +102,7 @@
     "pr_open": 0,
     "pr_ready": 0,
     "commits_7d": 0,
-    "last_lint": "2026-09-20"
+    "last_lint": "2026-12-23"
   },
   "workstream_order": [
     "framing",

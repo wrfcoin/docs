@@ -1,6 +1,6 @@
 {
   "schema": "wrfcoin-wiki-manifest-v1",
-  "generated_at": "2026-12-16T20:48:00+00:00",
+  "generated_at": "2026-12-23T04:34:34+00:00",
   "wiki_root": "wiki",
   "entries": [
     {
@@ -70,8 +70,8 @@
       "wiki_status": "active",
       "wiki_path": "release/testnet-roadmap.md",
       "source_count": 1,
-      "open_questions": 2,
-      "last_updated": "2026-09-20"
+      "open_questions": 1,
+      "last_updated": "2026-12-23"
     },
     {
       "slug": "cross-section-tradeoffs",

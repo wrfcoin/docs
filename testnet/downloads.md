@@ -25,8 +25,12 @@ then run it. If the page says the installer is unavailable, wait; don't
 substitute an older preview.
 
 It is a testnet preview and the installer is **not code-signed**, so Windows
-SmartScreen warns before it runs. If the hash matched, choose **More info**, then
-**Run anyway**. Windows is not yet a validated join platform. Read the
+SmartScreen warns before it runs and Microsoft Defender may flag it. A matching
+hash proves this is the file we published, not that it is harmless. If the hash
+matched, choose **More info**, then **Run anyway**. If Defender quarantines it,
+leave it there: **do not add an antivirus exclusion or turn Defender off**.
+Update Defender, download again and check the hash. If it is still flagged, wait
+for a newer build. Windows is not yet a validated join platform. Read the
 [Windows node guide](https://github.com/wrfcoin/core4/blob/main/docs/operator/windows-node.md)
 for install, stop, update and uninstall steps.
 

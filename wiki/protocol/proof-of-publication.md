@@ -26,7 +26,7 @@ tags: [protocol, consensus, popub, rewards]
 PoPub is the active native-chain consensus path. Contributors commit and reveal
 observations; oracle attesters submit signed votes; a configured quorum decides
 acceptance; and the L1 records contribution and reward state. The current
-private testnet registers three attesters with a quorum of two, but only two
+testnet registers three attesters with a quorum of two, but only two
 run online; losing either online attester stops contributions from finalizing
 even while blocks continue.
 

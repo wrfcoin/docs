@@ -1,9 +1,9 @@
 # 7. Roadmap
 
-Four capability phases. The private testnet has crossed parts of Phase 1 and
-Phase 2, but the public join path is **PARTIAL** and the deployed images can lag
-current `main`. This roadmap is not a statement that a public launch occurred;
-see [Implementation status](../STATUS.md).
+Four capability phases. The public testnet opened on 2026-10-22 and has crossed
+parts of Phase 1 and Phase 2. The public join path is **PARTIAL**: anyone can join,
+but only Linux x86_64 joins are validated. The deployed images can lag current
+`main`; see [Implementation status](../STATUS.md).
 
 ---
 
@@ -20,9 +20,9 @@ The goal of Phase 1 is to have a working blockchain — not yet doing the intere
 - Proof of Publication consensus with commit/reveal and oracle attestations
 - CI/CD with fuzzing, security scanning, and dependency auditing
 
-**Status:** the private testnet exists and advances, but repository capability,
-deployed capability, and public reachability are reported separately. Public
-joining is not yet offered.
+**Status:** the public testnet is open and anyone can
+[join with a sync node](https://github.com/wrfcoin/infra/blob/main/testnet/JOIN_TESTNET.md).
+Repository capability and deployed capability are reported separately.
 
 **Phase 1 ends when:** a multi-node testnet can be stood up and basic transactions can flow through it reliably.
 

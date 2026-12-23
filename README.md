@@ -9,7 +9,7 @@ Public launch: **2026-10-22**. This is a test network. It may be reset without n
 
 - [WRFCoin website](https://wrfcoin.com)
 - [Start with the quickstart](testnet/quickstart.md)
-- [Help and bug reports](https://github.com/wrfcoin/testnet-support)
+- [Help](https://github.com/wrfcoin/testnet-support/blob/main/SUPPORT.md) and [bug reports](https://github.com/wrfcoin/testnet-support/issues/new/choose)
 - [Security reporting](SECURITY.md)
 
 [Read the facts page](testnet/facts.md).
@@ -19,12 +19,12 @@ Public launch: **2026-10-22**. This is a test network. It may be reset without n
 | I want to… | Read this |
 | --- | --- |
 | Try a wallet, faucet or weather station | [Public testnet quickstart](testnet/quickstart.md). |
-| Get the software and verify a download | [Downloads and platform status](testnet/downloads.md); signed artifacts are not yet published. |
+| Get the software and verify a download | [Downloads and platform status](testnet/downloads.md): the signed Android app and the unsigned Windows node preview. |
 | Understand my node's status | [Node status guide](testnet/node-status.md), with current commands and dashboard availability boundaries. |
 | Know what is implemented | [Implementation status](STATUS.md), including dated evidence and planned capabilities. |
 | Understand the protocol's goals | [Whitepaper](whitepaper/01-vision.md); vision is not a shipping commitment. |
 | Find background and open questions | [Wiki](wiki/index.md). |
-| Run a sync node | [Operator guide](testnet/operator-guide.md), pointing to the canonical join instructions. |
+| Run a sync node | [Join guide for Linux and macOS](https://github.com/wrfcoin/infra/blob/main/testnet/JOIN_TESTNET.md) or the [Windows walkthrough](https://github.com/wrfcoin/frontend/blob/main/docs/windows-testnet-join.md). |
 | Read WRFCoin data in the Wolfram Language | [WRFCoinData for the Wolfram Function Repository](integrations/wolfram/README.md). |
 | Browse the generated documentation | [Library](site/library.html) and [wiki browser](site/wiki.html). |
 
@@ -32,7 +32,7 @@ Public launch: **2026-10-22**. This is a test network. It may be reset without n
 
 **Today:** quickstart, software/platform guidance, node-status explanations, the implementation matrix and protocol background are available in this repository. New wallets use ed25519; legacy secp256k1 addresses are receive-only. Documentation and source availability do not establish live service readiness.
 
-**Planned or experimental:** the whitepaper's L2 rollups, DAG sidechain and marketplaces are not current testnet products. Signed software downloads are not yet published; the Windows node installer is an unsigned preview. Use each guide's availability notes and the status matrix instead of treating architecture chapters as a feature list.
+**Planned or experimental:** the whitepaper's L2 rollups, DAG sidechain and marketplaces are not current testnet products. The Android app is available as a signed APK; the Windows node installer is an unsigned preview, and the Linux and macOS node is built from source. Use each guide's availability notes and the status matrix instead of treating architecture chapters as a feature list.
 
 The public code/documentation snapshots begin with a filtered source commit; their earlier development history stays private. Publishing repositories and deploying their contents are separate steps.
 

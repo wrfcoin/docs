@@ -20,8 +20,8 @@
       <span class="title-the">The</span>
       <span class="title-main">WRFCoin Wiki</span>
     </h1>
-    <p class="wiki-subtitle">curated synthesis · 14 pages · 10 active · 15 sources cited · 23 open questions</p>
-    <p class="wiki-meta">generated 2026-12-16 20:48 UTC</p>
+    <p class="wiki-subtitle">curated synthesis · 14 pages · 10 active · 15 sources cited · 22 open questions</p>
+    <p class="wiki-meta">generated 2026-12-23 04:34 UTC</p>
   </header>
 
   <div class="wiki-layout">
@@ -46,7 +46,7 @@
 <a class="nav-item" href="#implementation-tech-stack" data-status="active" data-search="reference implementation tech stack implementation rust cryptography libp2p"><span class="nav-title">Reference Implementation Tech Stack</span><span class="nav-meta"><span class="status-dot status-active" title="active"></span><span class="nav-q">2Q</span></span></a>
 </div>
 <div class="nav-group" data-type="release"><div class="nav-label"><span class="nav-numeral">vi</span>release</div>
-<a class="nav-item" href="#release-testnet-roadmap" data-status="active" data-search="testnet roadmap and reachability release roadmap testnet readiness"><span class="nav-title">Testnet Roadmap and Reachability</span><span class="nav-meta"><span class="status-dot status-active" title="active"></span><span class="nav-q">2Q</span></span></a>
+<a class="nav-item" href="#release-testnet-roadmap" data-status="active" data-search="testnet roadmap and reachability release roadmap testnet readiness"><span class="nav-title">Testnet Roadmap and Reachability</span><span class="nav-meta"><span class="status-dot status-active" title="active"></span><span class="nav-q">1Q</span></span></a>
 </div>
 <div class="nav-group" data-type="synthesis"><div class="nav-label"><span class="nav-numeral">vii</span>synthesis</div>
 <a class="nav-item" href="#synthesis-cross-section-tradeoffs" data-status="active" data-search="cross-section design tradeoffs synthesis tradeoffs planned"><span class="nav-title">Cross-Section Design Tradeoffs</span><span class="nav-meta"><span class="status-dot status-active" title="active"></span><span class="nav-q">2Q</span></span></a>
@@ -98,7 +98,7 @@
 <article class="page" id="index" data-type="index" data-status="active"><header class="page-head"><div class="page-kicker">index · <code>index.md</code></div><h1 class="page-title">WRFCoin Wiki Index</h1><div class="page-meta"><span class="meta-pill"><span class="status-dot status-active"></span>active</span><span class="meta-pill mono">0 sources</span><span class="meta-pill mono">0 open Q</span><span class="meta-pill mono">updated 2026-09-20</span></div><div class="page-tags"><span class="tag">index</span></div></header><div class="page-body"><h1 id="wrfcoin-wiki">WRFCoin Wiki</h1>
 <p>This wiki is the maintained knowledge layer for the WRFCoin protocol and its development environment. It is separate from the Heifer Zephyr instrument wiki and is tied to the Linux-side WRFCoin repo at <code>~/wrfcoin/</code>, the whitepaper at <code>./</code>, the sprint operating tooling, and the audit/CI surface.</p>
 <h2 id="status-refresh-2026-09-20">Status refresh (2026-09-20)</h2>
-<p>The root <a href="../STATUS.md">implementation-status matrix</a> is the first stop for current versus planned capabilities. Repository implementation, pinned private deployment state, and public reachability are separate claims.</p>
+<p>The root <a href="../STATUS.md">implementation-status matrix</a> is the first stop for current versus planned capabilities. Repository implementation, pinned deployment state, and public reachability are separate claims.</p>
 <h2 id="first-pass-ingest-2026-05-18">First-Pass Ingest (2026-05-18)</h2>
 <p>The wiki's first content pass is the seven whitepaper chapters plus two synthesis pages.</p>
 <h3 id="framing">Framing</h3>
@@ -121,7 +121,7 @@
 </ul>
 <h3 id="release">Release</h3>
 <ul>
-<li><a class="wikilink" href="#release-testnet-roadmap">release/testnet-roadmap</a> — private deployment versus public reachability and capability gates.</li>
+<li><a class="wikilink" href="#release-testnet-roadmap">release/testnet-roadmap</a> — the public testnet, how to join, and capability gates.</li>
 </ul>
 <h3 id="synthesis">Synthesis</h3>
 <ul>
@@ -162,6 +162,13 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 - Pages touched: [[page-a]], [[page-b]]
 - Summary: One or two sentences.
 - Follow-ups: Open questions or next actions.</code></pre>
+<h2 id="2026-12-23-lint-public-testnet-wording">[2026-12-23] lint | Public testnet wording</h2>
+<ul>
+<li>Source: <code>wrfcoin/infra</code> <code>testnet/JOIN_TESTNET.md</code>, <code>wrfcoin/frontend</code> <code>public/downloads/manifest.json</code>.</li>
+<li>Pages touched: <a class="wikilink" href="#index">index</a>, <a class="wikilink" href="#protocol-architecture">protocol/architecture</a>, <a class="wikilink" href="#protocol-proof-of-publication">protocol/proof-of-publication</a>, <a class="wikilink" href="#release-testnet-roadmap">release/testnet-roadmap</a>, <a class="wikilink" href="#synthesis-cross-section-tradeoffs">synthesis/cross-section-tradeoffs</a>.</li>
+<li>Summary: Replaced "private testnet" and "public joining is not offered" with the public testnet and its join guide. Attester counts were not re-checked.</li>
+<li>Follow-ups: Re-check attester counts and reward claims against current core4.</li>
+</ul>
 <h2 id="2026-05-25-migrate-docs-repo-organization">[2026-05-25] migrate | Docs repo organization</h2>
 <ul>
 <li>Source: Linux-side staging wiki and the existing <code>wrfcoin/docs</code> clone.</li>
@@ -305,7 +312,7 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 <article class="page" id="protocol-architecture" data-type="protocol" data-status="active"><header class="page-head"><div class="page-kicker">protocol · <code>protocol/architecture.md</code></div><h1 class="page-title">Architecture and Implementation Boundary</h1><div class="page-meta"><span class="meta-pill"><span class="status-dot status-active"></span>active</span><span class="meta-pill mono">1 sources</span><span class="meta-pill mono">2 open Q</span><span class="meta-pill mono">updated 2026-09-20</span><span class="meta-pill mono review">review 2026-12-20</span></div><div class="page-tags"><span class="tag">protocol</span><span class="tag">architecture</span><span class="tag">l1</span><span class="tag">planned</span></div></header><div class="page-body"><h1 id="architecture-and-implementation-boundary">Architecture and Implementation Boundary</h1>
 <h2 id="current">Current</h2>
 <p>Wrfcoin currently has one Proof-of-Publication L1. Its implemented environmental-data flow is commit, reveal, oracle attestation, quorum decision, and deterministic reward state. The Actix <code>launch_api</code> route registration is the source of truth for the node HTTP surface.</p>
-<p>The repository can be ahead of the private deployment. “Implemented” therefore does not mean “publicly reachable”; use <a class="wikilink" href="#release-testnet-roadmap">release/testnet-roadmap</a> and the root <code>STATUS.md</code> for that boundary.</p>
+<p>The repository can be ahead of the deployment. “Implemented” therefore does not mean “publicly reachable”; use <a class="wikilink" href="#release-testnet-roadmap">release/testnet-roadmap</a> and the root <code>STATUS.md</code> for that boundary.</p>
 <h2 id="planned">Planned</h2>
 <p>L2 rollups, a DAG data sidechain, full stake slashing (only partial slashing exists today), carbon/RWA markets, and cross-layer accountability are planned. They are not active testnet layers or guarantees. The old three-layer diagram describes target architecture only.</p>
 <h2 id="implementation-map">Implementation map</h2>
@@ -319,7 +326,7 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 </ul></div></article>
 <article class="page" id="protocol-proof-of-publication" data-type="protocol" data-status="active"><header class="page-head"><div class="page-kicker">protocol · <code>protocol/proof-of-publication.md</code></div><h1 class="page-title">Proof of Publication (PoPub)</h1><div class="page-meta"><span class="meta-pill"><span class="status-dot status-active"></span>active</span><span class="meta-pill mono">1 sources</span><span class="meta-pill mono">3 open Q</span><span class="meta-pill mono">updated 2026-09-20</span><span class="meta-pill mono review">review 2026-12-20</span></div><div class="page-tags"><span class="tag">protocol</span><span class="tag">consensus</span><span class="tag">popub</span><span class="tag">rewards</span></div></header><div class="page-body"><h1 id="proof-of-publication-popub">Proof of Publication (PoPub)</h1>
 <h2 id="implemented-core">Implemented core</h2>
-<p>PoPub is the active native-chain consensus path. Contributors commit and reveal observations; oracle attesters submit signed votes; a configured quorum decides acceptance; and the L1 records contribution and reward state. The current private testnet registers three attesters with a quorum of two, but only two run online; losing either online attester stops contributions from finalizing even while blocks continue.</p>
+<p>PoPub is the active native-chain consensus path. Contributors commit and reveal observations; oracle attesters submit signed votes; a configured quorum decides acceptance; and the L1 records contribution and reward state. The current testnet registers three attesters with a quorum of two, but only two run online; losing either online attester stops contributions from finalizing even while blocks continue.</p>
 <h2 id="partial-economics">Partial economics</h2>
 <p>Reward and attestation machinery exists, but the broader four-role market is not complete. Forecasting and verifier economics are partial, and <code>core4#3240</code> tracks a known location-reference defect affecting reward fairness.</p>
 <h2 id="planned">Planned</h2>
@@ -331,18 +338,18 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 <li><code>core4/native-chain/src/bin/launch_api/routes/oracle.rs</code> serves oracle routes.</li>
 <li><code>core4#3240</code> records the unresolved reward-fairness defect.</li>
 </ul></div></article>
-<article class="page" id="release-testnet-roadmap" data-type="release" data-status="active"><header class="page-head"><div class="page-kicker">release · <code>release/testnet-roadmap.md</code></div><h1 class="page-title">Testnet Roadmap and Reachability</h1><div class="page-meta"><span class="meta-pill"><span class="status-dot status-active"></span>active</span><span class="meta-pill mono">1 sources</span><span class="meta-pill mono">2 open Q</span><span class="meta-pill mono">updated 2026-09-20</span><span class="meta-pill mono review">review 2026-10-20</span></div><div class="page-tags"><span class="tag">release</span><span class="tag">roadmap</span><span class="tag">testnet</span><span class="tag">readiness</span></div></header><div class="page-body"><h1 id="testnet-roadmap-and-reachability">Testnet Roadmap and Reachability</h1>
+<article class="page" id="release-testnet-roadmap" data-type="release" data-status="active"><header class="page-head"><div class="page-kicker">release · <code>release/testnet-roadmap.md</code></div><h1 class="page-title">Testnet Roadmap and Reachability</h1><div class="page-meta"><span class="meta-pill"><span class="status-dot status-active"></span>active</span><span class="meta-pill mono">1 sources</span><span class="meta-pill mono">1 open Q</span><span class="meta-pill mono">updated 2026-12-23</span><span class="meta-pill mono review">review 2026-10-20</span></div><div class="page-tags"><span class="tag">release</span><span class="tag">roadmap</span><span class="tag">testnet</span><span class="tag">readiness</span></div></header><div class="page-body"><h1 id="testnet-roadmap-and-reachability">Testnet Roadmap and Reachability</h1>
 <h2 id="current-state">Current state</h2>
-<p>A private testnet exists and advances. Core L1, libp2p, wallet, commit/reveal, attestation, and reward-state behavior is implemented, but public reachability is <strong>PARTIAL</strong>. Repository <code>main</code>, pinned deployment revisions, and what a tester can reach are distinct facts.</p>
-<p>The public join path is not offered until endpoint documentation, faucet honesty, snapshot trust, operator guidance, history scanning, and human visibility gates are complete. Documentation does not perform deployment, restart, or repository-visibility actions.</p>
+<p>The public testnet opened on 2026-10-22. Core L1, libp2p, wallet, commit/reveal, attestation, and reward-state behavior is implemented. Repository <code>main</code>, pinned deployment revisions, and what a tester can reach are distinct facts.</p>
+<p>Anyone can join with a sync-only node: the join guide in <code>wrfcoin/infra</code> (<code>testnet/JOIN_TESTNET.md</code>) needs no invite or account. Documentation does not perform deployment, restart, or repository-visibility actions.</p>
 <h2 id="capability-phases">Capability phases</h2>
 <table><thead><tr><th>Phase</th><th>Honest status</th><th>Boundary</th></tr></thead><tbody>
-<tr><td>Foundation</td><td>PARTIAL readiness</td><td>Private chain exists; public joining is not offered.</td></tr>
+<tr><td>Foundation</td><td>PARTIAL readiness</td><td>Public testnet open; joining is sync-only, and only registered producers make blocks.</td></tr>
 <tr><td>Weather oracle</td><td>PARTIAL</td><td>Observation and attestation work; quality, fairness, reachability, and operator gates remain.</td></tr>
 <tr><td>Meta-OS integration</td><td>PLANNED</td><td>No cross-chain production workflow is offered.</td></tr>
 <tr><td>Ecosystem expansion</td><td>PLANNED</td><td>No WRC-20, RWA, or climate-finance product is offered.</td></tr>
 </tbody></table>
-<p>There is no date-certain public launch promise. Completion is evidence-gated, not inferred from a historical target date.</p>
+<p>Completion of a phase is evidence-gated, not inferred from a historical target date.</p>
 <h2 id="evidence">Evidence</h2>
 <ul>
 <li><code>STATUS.md</code> is the dated repository-level matrix.</li>
@@ -357,7 +364,7 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 <p>This page records design questions, not current capabilities.</p>
 <h2 id="current-pressure-points">Current pressure points</h2>
 <ul>
-<li><strong>Availability versus quorum:</strong> the private testnet registers three attesters</li>
+<li><strong>Availability versus quorum:</strong> the testnet registers three attesters</li>
 </ul>
 <p>with a quorum of two, but only two run online, so losing either online attester stops real reveals from finalizing while the chain still advances.</p>
 <ul>
@@ -367,7 +374,7 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
 <ul>
 <li><strong>Repository versus deployment:</strong> code on <code>main</code> can be newer than pinned</li>
 </ul>
-<p>private images; source presence is not public reachability.</p>
+<p>images; source presence is not public reachability.</p>
 <ul>
 <li><strong>Public documentation versus release:</strong> documentation may be prepared before</li>
 </ul>
@@ -445,7 +452,7 @@ sed -n &#x27;1,220p&#x27; wiki/&lt;path&gt;.md</code></pre>
         <p class="colophon-lede">A Colophon</p>
         <p>Generated by <code>wiki/scripts/generate_wiki.py</code>.</p>
         <p>Wiki source at <code>wiki/</code>.</p>
-        <p class="colophon-mark">2026-12-16 20:48 UTC · ⁂</p>
+        <p class="colophon-mark">2026-12-23 04:34 UTC · ⁂</p>
       </footer>
     </main>
   </div>
