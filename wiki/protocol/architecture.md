@@ -27,7 +27,7 @@ environmental-data flow is commit, reveal, oracle attestation, quorum decision,
 and deterministic reward state. The Actix `launch_api` route registration is
 the source of truth for the node HTTP surface.
 
-The repository can be ahead of the private deployment. “Implemented” therefore
+The repository can be ahead of the deployment. “Implemented” therefore
 does not mean “publicly reachable”; use [[release/testnet-roadmap]] and the root
 `STATUS.md` for that boundary.
 

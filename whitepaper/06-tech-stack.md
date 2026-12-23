@@ -65,7 +65,7 @@ is not proof that a particular deployed node currently has healthy peers.
 
 The real node HTTP surface is the Actix `launch_api`. A checked first-tranche
 OpenAPI document is under review in `core4#3262`; legacy generated SDKs do not
-describe that node surface. The private testnet deployment can trail current
+describe that node surface. The testnet deployment can trail current
 `main`, so repository implementation and deployed reachability are reported
 separately.
 

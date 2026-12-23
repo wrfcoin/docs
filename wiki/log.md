@@ -11,6 +11,13 @@ Append-only record of wiki maintenance, source ingests, queries, and lint passes
 - Follow-ups: Open questions or next actions.
 ```
 
+## [2026-12-23] lint | Public testnet wording
+
+- Source: `wrfcoin/infra` `testnet/JOIN_TESTNET.md`, `wrfcoin/frontend` `public/downloads/manifest.json`.
+- Pages touched: [[index]], [[protocol/architecture]], [[protocol/proof-of-publication]], [[release/testnet-roadmap]], [[synthesis/cross-section-tradeoffs]].
+- Summary: Replaced "private testnet" and "public joining is not offered" with the public testnet and its join guide. Attester counts were not re-checked.
+- Follow-ups: Re-check attester counts and reward claims against current core4.
+
 ## [2026-05-25] migrate | Docs repo organization
 
 - Source: Linux-side staging wiki and the existing `wrfcoin/docs` clone.

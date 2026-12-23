@@ -39,7 +39,7 @@ Evidence paths are repository-relative paths on `main`, prefixed with the owning
 | Uptime from process boot | **IMPLEMENTED** | `core4/native-chain/src/bin/launch_api/main.rs`; `core4/native-chain/src/bin/launch_api/routes/chain.rs`; `core4/native-chain/src/bin/launch_api/routes/network.rs`. Startup initializes uptime clocks before requests. | Deployed process uptime; not verified for this publication. |
 | Offline forecast receipt signer | **IMPLEMENTED** | `core4/tools/cli/WrfcoinCLI/src/forecast_receipt.rs`. Offline producer binds chain identity and self-verifies; production custody uses PKCS#11, file keys are debug rehearsal-only. Creating a receipt does not submit it or establish oracle membership. | Authorized signer custody, scoring policy, consensus acceptance and deployment; not verified for this publication. |
 | Forecaster kit | **PLANNED** | `docs/testnet/forecasting.md`. Post-GO kit is not merged; published guide describes a preview and validate-only preparation, not an installed product. | Kit publication, integration and payout readiness; not verified for this publication. |
-| Downloads page and signed manifest | **PARTIAL** | `frontend/src/pages/PublicDownloadsPage.jsx`; `frontend/src/services/downloadsManifest.ts`; `infra/testnet/edge/downloads.caddy`; `mobile/docs/RELEASING.md`. Page/parser and manifest, checksum and detached-signature serving paths exist. The live manifest publishes the unsigned Windows node preview 3 installer; signed downloads remain pending in the guide. Metadata display does not prove signature verification. | Signed manifest/artifacts, signer identity, public URLs and installation; not verified for this publication. |
+| Downloads page and signed manifest | **PARTIAL** | `frontend/src/pages/PublicDownloadsPage.jsx`; `frontend/src/services/downloadsManifest.ts`; `infra/testnet/edge/downloads.caddy`; `mobile/docs/RELEASING.md`. Page/parser and manifest, checksum and detached-signature serving paths exist. The manifest on `frontend` main (checked 2026-12-23) lists the signed Android APK and the unsigned Windows node Preview 12 installer. Metadata display does not prove signature verification. | Signed manifest/artifacts, signer identity, public URLs and installation; not verified for this publication. |
 | Web Send | **IMPLEMENTED** | `frontend/src/config/features.ts`; `frontend/src/components/wallet/v2/SendModal.jsx`; `frontend/src/pages/NewWalletPage.jsx`. Password-confirmed Send UI is wired to wallet submission, gated by public/operator configuration and wallet identity. | Published flags, unlocked-wallet behavior and settled on-chain sends; not verified for this publication. |
 
 <details>
@@ -73,8 +73,8 @@ Evidence paths are repository-relative paths on `main`, prefixed with the owning
 
 ## Testnet access
 
-Public launch is scheduled for **2026-10-22**. Testnet WRF has no monetary value, and the network may be reset.
+The public testnet opened on **2026-10-22**. Testnet WRF has no monetary value, and the network may be reset.
 
-The launch publication plan includes code repositories as well as these docs. Core4, backend, frontend, mobile, infra, smart-contracts and docs are published as filtered snapshots; the other selected public repositories retain their histories. Repository publication, signed artifacts and deployment are separate milestones. Signed downloads are **not yet published**; see the downloads guide above.
+Core4, backend, frontend, mobile, infra, smart-contracts and docs are published as filtered snapshots; the other selected public repositories retain their histories. Repository publication, signed artifacts and deployment are separate milestones. The signed Android APK is published; the Windows node installer is unsigned. See the [downloads guide](testnet/downloads.md).
 
 Use current endpoint responses and the node-status guide to assess reachability. This source matrix does not certify public availability, reward settlement or launch GO.

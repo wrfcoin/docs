@@ -19,7 +19,7 @@ Public launch: **2026-10-22**. This is a test network. It may be reset without n
 | I want to… | Read this |
 | --- | --- |
 | Try a wallet, faucet or weather station | [Public testnet quickstart](testnet/quickstart.md). |
-| Get the software and verify a download | [Downloads and platform status](testnet/downloads.md); signed artifacts are not yet published. |
+| Get the software and verify a download | [Downloads and platform status](testnet/downloads.md): the signed Android app and the unsigned Windows node preview. |
 | Understand my node's status | [Node status guide](testnet/node-status.md), with current commands and dashboard availability boundaries. |
 | Know what is implemented | [Implementation status](STATUS.md), including dated evidence and planned capabilities. |
 | Understand the protocol's goals | [Whitepaper](whitepaper/01-vision.md); vision is not a shipping commitment. |
@@ -32,7 +32,7 @@ Public launch: **2026-10-22**. This is a test network. It may be reset without n
 
 **Today:** quickstart, software/platform guidance, node-status explanations, the implementation matrix and protocol background are available in this repository. New wallets use ed25519; legacy secp256k1 addresses are receive-only. Documentation and source availability do not establish live service readiness.
 
-**Planned or experimental:** the whitepaper's L2 rollups, DAG sidechain and marketplaces are not current testnet products. Signed software downloads are not yet published; the Windows node installer is an unsigned preview. Use each guide's availability notes and the status matrix instead of treating architecture chapters as a feature list.
+**Planned or experimental:** the whitepaper's L2 rollups, DAG sidechain and marketplaces are not current testnet products. The Android app is available as a signed APK; the Windows node installer is an unsigned preview, and the Linux and macOS node is built from source. Use each guide's availability notes and the status matrix instead of treating architecture chapters as a feature list.
 
 The public code/documentation snapshots begin with a filtered source commit; their earlier development history stays private. Publishing repositories and deploying their contents are separate steps.
 

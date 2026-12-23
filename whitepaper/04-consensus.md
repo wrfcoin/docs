@@ -20,7 +20,7 @@ proof-of-work computation or capital lockup alone. The implemented flow is:
 5. The L1 records contribution and reward state through deterministic state
    transitions.
 
-The current private testnet registers three attesters with a quorum of two, but
+The current testnet registers three attesters with a quorum of two, but
 only two of them run online; the third is kept offline. That is an operational
 fact, not a promise of continuous quorum: losing either online attester stops
 contributions from finalizing, and reveals defer or expire, even while blocks

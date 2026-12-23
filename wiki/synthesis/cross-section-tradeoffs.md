@@ -30,13 +30,13 @@ This page records design questions, not current capabilities.
 
 ## Current pressure points
 
-- **Availability versus quorum:** the private testnet registers three attesters
+- **Availability versus quorum:** the testnet registers three attesters
   with a quorum of two, but only two run online, so losing either online
   attester stops real reveals from finalizing while the chain still advances.
 - **Reward activity versus fairness:** reward state exists, but a known
   location-reference defect prevents a geographically production-ready claim.
 - **Repository versus deployment:** code on `main` can be newer than pinned
-  private images; source presence is not public reachability.
+  images; source presence is not public reachability.
 - **Public documentation versus release:** documentation may be prepared before
   deployment, secret scanning, and human visibility decisions are complete.
 
