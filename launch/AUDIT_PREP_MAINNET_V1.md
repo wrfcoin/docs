@@ -36,7 +36,7 @@ Not part of Mainnet v1: `wrfcoin/smart-contracts` (reference and planned work), 
 ## 3. Decisions that stay with the project owner
 
 - **Producer seats:** no outside producer can be seated until producer bonds exist.
-- **Consensus feature schedules:** activation heights remain a decision of the owner.
+- **Consensus feature schedules:** on Mainnet, every feature in `core4/shared-protocol/src/crypto/mainnet.rs` (`FEATURES`) must be active from height 2. The one choice at genesis is whether `paymaster` and `transfer_fee_burn` are both added or both left out. Later features are scheduled by the owner. An active feature does not mean that anybody is paid.
 - **Archive licence:** not decided yet, so nothing is published under one.
 
 ## 4. Suggested reading order
