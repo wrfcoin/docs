@@ -84,6 +84,32 @@ class CheckStatusClaimsTests(unittest.TestCase):
             )
             self.assertEqual(self.mod.check_tree(root), [])
 
+    def test_explicit_denials_are_local_to_one_claim(self) -> None:
+        denials = (
+            "WRFCoin is not FIPS 140-3 validated.",
+            "No module is FIPS-certified.",
+            "WRFCoin is not a post-quantum blockchain.",
+            "We do not claim that Mainnet v1 is audited.",
+        )
+        claims = (
+            "It is not only a post-quantum blockchain.",
+            "The chain is quantum-resistant.",
+            "WRFCoin is quantum-safe.",
+            "FIPS validated.",
+            "Mainnet is live.",
+            "FIPS 140-3 **validated**.",
+            "No module is FIPS-certified. That device is FIPS-certified.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_clean_tree(root, self.mod)
+            page = root / "README.md"
+            original = page.read_text() if page.exists() else ""
+            for line in denials + claims:
+                with self.subTest(line=line):
+                    page.write_text(original + "\n" + line)
+                    self.assertEqual(bool(self.mod.check_tree(root)), line in claims)
+
     def test_prohibited_public_claims_are_rejected(self) -> None:
         for rel, bad_line in PROHIBITED_CASES:
             with self.subTest(path=rel, claim=bad_line):

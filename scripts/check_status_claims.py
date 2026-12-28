@@ -37,6 +37,9 @@ PUBLIC_DOC_FILES = ("STATUS.md", "README.md")
 PUBLIC_DOC_DIRS = ("whitepaper", "testnet", "launch")
 PUBLIC_DOC_RECURSIVE_DIRS = ("wiki",)
 GLOBAL_PROHIBITED = (
+    ("quantum assurance", re.compile(r"\b(?:wrfcoin|the chain) is quantum[- ](?:safe|resistant)\b", re.I)),
+    ("Mainnet is live", re.compile(r"\bmainnet is live\b", re.I)),
+    ("FIPS validated", re.compile(r"\bfips[- ]validated\b", re.I)),
     ("quantum-safe blockchain", re.compile(r"\bquantum[- ]safe blockchain\b", re.IGNORECASE)),
     ("quantum-resistant blockchain", re.compile(r"\bquantum[- ]resistant blockchain\b", re.IGNORECASE)),
     ("post-quantum blockchain", re.compile(r"\bpost[- ]quantum blockchain\b", re.IGNORECASE)),
@@ -73,6 +76,13 @@ def public_docs(root: Path) -> list[Path]:
     return sorted(paths)
 
 
+# Match only an immediate denial. A denial elsewhere in the paragraph must
+# never excuse a positive assertion, including a second copy of the same phrase.
+DENIAL = re.compile(
+    r"\b(?:is not(?: a)?|are not|no module is|we do not claim that) $", re.I
+)
+
+
 def check_tree(root: Path) -> list[str]:
     errors: list[str] = []
     for name, needles in REQUIRED.items():
@@ -88,8 +98,9 @@ def check_tree(root: Path) -> list[str]:
     for path in public_docs(root):
         rel = path.relative_to(root).as_posix()
         normalized = re.sub(r"\s+", " ", path.read_text(encoding="utf-8"))
+        normalized = normalized.replace("**", "").replace("__", "")
         for label, pattern in GLOBAL_PROHIBITED:
-            if pattern.search(normalized):
+            if any(not DENIAL.search(normalized[:m.start()]) for m in pattern.finditer(normalized)):
                 errors.append(f"{rel}: prohibited unqualified public claim: {label}")
     return errors
 

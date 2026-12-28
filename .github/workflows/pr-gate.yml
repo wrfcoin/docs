@@ -38,3 +38,8 @@ jobs:
 
       - name: Check markdown, links, file sizes and syntax
         run: python .github/scripts/pr_gate.py .
+
+      - name: Check documentation status claims
+        run: |
+          python3 scripts/check_status_claims.py
+          python3 scripts/test_check_status_claims.py
