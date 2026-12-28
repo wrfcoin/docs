@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = {
@@ -32,18 +33,69 @@ PROHIBITED = {
 }
 
 
-def main() -> int:
+PUBLIC_DOC_FILES = ("STATUS.md", "README.md")
+PUBLIC_DOC_DIRS = ("whitepaper", "testnet", "launch")
+PUBLIC_DOC_RECURSIVE_DIRS = ("wiki",)
+GLOBAL_PROHIBITED = (
+    ("quantum-safe blockchain", re.compile(r"\bquantum[- ]safe blockchain\b", re.IGNORECASE)),
+    ("quantum-resistant blockchain", re.compile(r"\bquantum[- ]resistant blockchain\b", re.IGNORECASE)),
+    ("post-quantum blockchain", re.compile(r"\bpost[- ]quantum blockchain\b", re.IGNORECASE)),
+    ("FIPS 140-3 validated", re.compile(r"\bfips 140[- ]3 validated\b", re.IGNORECASE)),
+    ("FIPS-certified", re.compile(r"\bfips[- ]certified\b", re.IGNORECASE)),
+    ("NIST-certified post-quantum", re.compile(r"\bnist[- ]certified post[- ]quantum\b", re.IGNORECASE)),
+    ("HSM-protected post-quantum", re.compile(r"\bhsm[- ]protected post[- ]quantum\b", re.IGNORECASE)),
+    ("hardware HSM post-quantum keys", re.compile(r"\bhardware hsm post[- ]quantum keys\b", re.IGNORECASE)),
+    ("post-quantum weather station ownership", re.compile(r"\bpost[- ]quantum weather station ownership\b", re.IGNORECASE)),
+    ("post-quantum P2P encryption", re.compile(r"\bpost[- ]quantum p2p encryption\b", re.IGNORECASE)),
+    (
+        "accuracy-scored on-chain forecast payouts are live",
+        re.compile(r"\baccuracy[- ]scored on[- ]chain forecast payouts are live\b", re.IGNORECASE),
+    ),
+    ("Mainnet v1 is audited", re.compile(r"\bmainnet v1 is audited\b", re.IGNORECASE)),
+    ("Mainnet has launched", re.compile(r"\bmainnet has launched\b", re.IGNORECASE)),
+)
+
+
+def public_docs(root: Path) -> list[Path]:
+    paths: set[Path] = set()
+    for rel in PUBLIC_DOC_FILES:
+        candidate = root / rel
+        if candidate.is_file():
+            paths.add(candidate)
+    for rel_dir in PUBLIC_DOC_DIRS:
+        directory = root / rel_dir
+        if directory.is_dir():
+            paths.update(p for p in directory.glob("*.md") if p.is_file())
+    for rel_dir in PUBLIC_DOC_RECURSIVE_DIRS:
+        directory = root / rel_dir
+        if directory.is_dir():
+            paths.update(p for p in directory.rglob("*.md") if p.is_file())
+    return sorted(paths)
+
+
+def check_tree(root: Path) -> list[str]:
     errors: list[str] = []
     for name, needles in REQUIRED.items():
-        text = (ROOT / name).read_text(encoding="utf-8")
+        text = (root / name).read_text(encoding="utf-8")
         for needle in needles:
             if needle not in text:
                 errors.append(f"{name}: missing required truth marker: {needle}")
     for name, needles in PROHIBITED.items():
-        text = (ROOT / name).read_text(encoding="utf-8")
+        text = (root / name).read_text(encoding="utf-8")
         for needle in needles:
             if needle in text:
                 errors.append(f"{name}: stale unqualified claim survives: {needle}")
+    for path in public_docs(root):
+        rel = path.relative_to(root).as_posix()
+        normalized = re.sub(r"\s+", " ", path.read_text(encoding="utf-8"))
+        for label, pattern in GLOBAL_PROHIBITED:
+            if pattern.search(normalized):
+                errors.append(f"{rel}: prohibited unqualified public claim: {label}")
+    return errors
+
+
+def main() -> int:
+    errors = check_tree(ROOT)
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors))
         return 1
