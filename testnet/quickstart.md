@@ -23,7 +23,7 @@ Create a wallet with recovery words on the website or in the Android app, then u
 
 ### On the website
 
-1. Open <https://wrfcoin.com>, choose **Get started** from the menu, and select **Create or open a wallet**. If the page offers a passkey first, open **Advanced: a wallet with a recovery phrase** for station rewards or forecasting.
+1. Open <https://wrfcoin.com>, choose **Get started** from the menu, and select **Create or open a wallet** if shown. If the page offers a passkey first, open **Advanced: a wallet with a recovery phrase** for station rewards or forecasting.
 2. Choose **Create New Wallet**, or **Import Recovery Phrase** if you already have a wallet from the app.
 3. Set a **Browser password** (at least 8 characters) and confirm it. This password only encrypts the copy kept in this browser; it is not part of your recovery phrase and cannot recover the wallet if you lose the words.
 4. **Back up your recovery words.** Choose **Generate Recovery Words** (or **Review Backup** if importing). Write down every word in order, choose **I have written down my words**, type the words into **Verify your backup**, tick **I have stored my recovery words safely outside this browser.**, and continue.
@@ -51,11 +51,11 @@ The upgrade cannot be undone. Afterwards the account signs with two keys, and bo
 
 If the faucet is funded, you can claim testnet WRF to try transactions. Follow the limits and cooldown shown by the faucet. Check your wallet for confirmation if a request is pending.
 
-- **Website, passkey wallet:** open **Wallet** from the menu (or go to <https://wrfcoin.com/wallet#passkey>), open your passkey wallet, and choose **Get test coins** there. You do not need a second wallet.
-- **Website, wallet with recovery words:** open **Get started** from the menu, select **Create or open a wallet**, continue to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
+- **Website, passkey wallet:** open **Passkey wallet** from the menu (or **Wallet** → your passkey wallet, at <https://wrfcoin.com/wallet/passkey>) and choose **Get test coins** there. You do not need a second wallet.
+- **Website, wallet with recovery words:** open **Get started** from the menu, select **Create or open a wallet** if shown, continue to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
 - **Android app:** open **Wallet → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
 
-Keep the transaction hash the faucet returns privately (do not post it in public issues). If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
+If the full transaction hash is shown, keep it private (do not post it in public issues). If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
 
 ## 3. Receive and send WRF
 
@@ -83,7 +83,7 @@ The registrar automatically registers eligible new phone stations on chain after
 
 ### An Ambient Weather station (website)
 
-1. Open **Connect a station** from the website menu, with your wallet unlocked.
+1. Open **Get started → Connect a station** (or **Connect a station** from the menu, if shown), with your wallet unlocked.
 2. Choose the **Ambient Weather** provider and enter your **Ambient API Key** and **Ambient Application Key** in that form only. Never paste them into an issue, a chat or an email. The page reports **Your keys are valid.** when they verify.
 3. If your Ambient account has more than one station, the page lists each one with its name and MAC address: pick the one to connect. Check the device name and MAC on the next step, give the station a public name with no personal details, and choose **Confirm & register**. Keep the station ID. A station listed without a MAC cannot be connected, and one already registered by another wallet is refused.
 4. The station page then shows reward progress: observations received, attested, and rewarded.
@@ -123,7 +123,7 @@ On **Linux or macOS**, use a computer that stays on with about 8 GB of RAM and D
 
 Running a sync node earns no testnet WRF. Check that your node reports chain ID **888** and genesis hash `0x553a3758386d9631037d7469686acb4a121ced81dcf5cde256e2d05667c5f332`.
 
-The public bootstrap is `/dns4/seed.wrfcoin.com/tcp/9000/p2p/12D3KooWMM7ukbQrn4BH2SjSNvyvAW2SaKUkHmDRng9KnifgYeWr` (check `testnet/cut-pins.env` in `wrfcoin/infra` if updated). Verify the published chain 888 pins before joining. For peering trouble or an operator-provided fallback, open a **Node operator help** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). A snapshot is optional; verify its chain, genesis and manifest before use.
+The public bootstrap is `/dns4/seed.wrfcoin.com/tcp/9000/p2p/12D3KooWMM7ukbQrn4BH2SjSNvyvAW2SaKUkHmDRng9KnifgYeWr` (check `testnet/cut-pins.env` in `wrfcoin/infra` if updated). Verify the published chain 888 pins before joining. For peering trouble or an operator-provided fallback, open a **Node problem** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). A snapshot is optional; verify its chain, genesis and manifest before use.
 
 ### See what your node is doing
 
