@@ -38,6 +38,10 @@ the algorithm in [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)).
 
 - It is opt-in. Other accounts, and other roles on the network, can still use
   classical Ed25519 signatures. The chain as a whole is not quantum-resistant.
+- Once the chain enables hybrid signing (`pq_hybrid_sig_v1` and its companion
+  rules), eligible wallets can choose to upgrade. Withdraw any node bond first.
+  Wait if you own a station or are due to receive one through a pending
+  recovery. Upgraded wallets cannot receive stations yet.
 - Both keys come from the same recovery words. Two signatures are not two
   separate backups.
 - It protects signatures only. It does not hide anything and says nothing about
