@@ -34,14 +34,13 @@ Legacy secp256k1 addresses are receive-only. Clients, not the backend, sign.
 
 ## Boundaries
 
-Once the chain has it switched on, wallets without a weather station can opt
-in to a hybrid key; their transactions then need both an Ed25519 and an ML-DSA signature.
-Wallets that own a station or are named on a pending station recovery
-are refused from upgrading, and upgraded accounts cannot receive a station,
-because station management does not support upgraded accounts yet. Other
-accounts and roles can still use classical signatures, and both keys come from
-one recovery phrase. Ordinary transfers are public, and the node refuses private
-transaction types.
+Once the chain enables hybrid signing, eligible wallets can choose to upgrade;
+their transactions then need both an Ed25519 and an ML-DSA signature.
+Withdraw any node bond first. Wait if you own a station or are due to receive
+one through a pending recovery. Upgraded wallets cannot receive stations yet.
+Other accounts and roles can still use classical signatures, and both keys come
+from one recovery phrase. Ordinary transfers are public, and the node refuses
+private transaction types.
 
 Active L2s and mainnet operations remain planned.
 The application-layer DeFi direction is read/quote-only and simulated; it is
