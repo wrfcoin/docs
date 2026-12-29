@@ -43,7 +43,7 @@ Do not uninstall the app, or clear the browser, until the recovery words and the
 
 ### Post-quantum account upgrade: station owners, please wait
 
-Once the post-quantum upgrade is active on the testnet, the wallet page on the website offers **Upgrade to Post-Quantum** for wallets with recovery words. If your wallet owns a weather station, wait before upgrading: managing stations (transfer, relay key, recovery) with an upgraded account is coming in a later release. Wallets without a station can upgrade when it appears.
+Once the chain switches on hybrid signing, the wallet page on the website offers **Upgrade to Post-Quantum** as an opt-in choice for wallets with recovery words that do not own a weather station (and are not named on a pending station recovery). Wallets that own a station or are named on a pending station recovery are refused from upgrading, and upgraded accounts cannot receive a station, because station management does not support upgraded accounts yet.
 
 The upgrade cannot be undone. Afterwards the account signs with two keys, and both come from the same recovery words, so it is not a second backup. Before you upgrade, check that you can restore the wallet from your written words.
 
