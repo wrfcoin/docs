@@ -41,7 +41,7 @@ The app holds a wallet and turns a phone with a barometer into a weather station
 
 Do not uninstall the app, or clear the browser, until the recovery words and the address are written down.
 
-### Post-quantum account upgrade: station owners, please wait
+### Post-quantum account upgrade: check eligibility first
 
 Once the chain enables hybrid signing, the wallet page on the website offers **Upgrade to Post-Quantum** for wallets with recovery words. Eligible wallets can choose to upgrade. Withdraw any node bond first. Wait if you own a station or are due to receive one through a pending recovery. Upgraded wallets cannot receive stations yet.
 
