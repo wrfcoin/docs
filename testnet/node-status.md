@@ -57,10 +57,13 @@ handoff. Do not use a wallet key or recovery phrase as a substitute.
 
 On Windows, the Start-menu entry hands the token to the page in the address-bar
 fragment (after `#`), which browsers never send to the server; the page moves it
-to the tab's session storage and clears the address bar. Otherwise, paste it into
-the dashboard's token field. The page sends it only in an authorization header. Do not put tokens in bookmarks, commands, logs, screenshots,
-public issues or shared screen recordings. Do not expose the local API publicly
-to make the page accessible from another computer.
+to the tab's session storage and clears the address bar. If you open the page
+directly by typing its URL, find the token in
+`%LOCALAPPDATA%\WRFCoin\operator.token` and paste it into the dashboard's token
+field. The page sends it only in an authorization header. Do not put tokens in
+bookmarks, commands, logs, screenshots, public issues or shared screen
+recordings. Do not expose the local API publicly to make the page accessible
+from another computer.
 
 ## Node panel and freshness — no operator token required
 

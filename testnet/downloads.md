@@ -18,11 +18,13 @@ and private.
 The Windows node preview is a native installer for 64-bit Windows 10 and 11:
 one file, no WSL, no Docker and no administrator rights. It runs a sync-only
 node on the chain 888 testnet and opens the node's own dashboard at
-`http://127.0.0.1:8556/dashboard`. Get the current preview from
-[wrfcoin.com/downloads](https://wrfcoin.com/downloads), which shows its version
-and SHA-256. Check the hash (see [Verify what you download](#verify-what-you-download)),
-then run it. If the page says the installer is unavailable, wait; don't
-substitute an older preview.
+`http://127.0.0.1:8556/dashboard`. Get the current approved preview from
+[wrfcoin.com/downloads](https://wrfcoin.com/downloads), which shows its version,
+release tag (in the 2026-12-21 manifest snapshot: `v888-windows-preview-12`,
+version `0.12.0`) and SHA-256. Always use the build shown on the live page.
+Check the hash (see [Verify what you download](#verify-what-you-download)),
+then run it. If the page says the installer is unavailable or paused, wait;
+don't substitute an older preview.
 
 It is a testnet preview and the installer is **not code-signed**, so Windows
 SmartScreen warns before it runs and Microsoft Defender may flag it. A matching
@@ -56,8 +58,8 @@ build path but an end-to-end join is not yet validated.
 | **Windows** | **Preview installer** | Use the native [Windows preview installer](#windows-node--preview-installer), not this Docker route. WSL2 / Docker Desktop is not a supported Windows route. |
 
 Joining needs no invite, account or port forwarding: a sync-only node dials the
-public seed `/dns4/seed.wrfcoin.com/tcp/9000` and syncs from genesis (a snapshot
-is optional). Follow the [node operator quickstart](quickstart.md#6-running-a-node)
+public seed `/dns4/seed.wrfcoin.com/tcp/9000/p2p/12D3KooWMM7ukbQrn4BH2SjSNvyvAW2SaKUkHmDRng9KnifgYeWr`
+and syncs from genesis (a snapshot is optional). Follow the [node operator quickstart](quickstart.md#6-running-a-node)
 and the join guide. If peering fails, open a **Node operator help** issue in
 [testnet support](https://github.com/wrfcoin/testnet-support/issues/new/choose).
 
@@ -87,15 +89,18 @@ The app provides the wallet and phone-as-a-station flow described in the
 
 ## Command-line wallet — source only
 
-Build the CLI from the [core4 source](https://github.com/wrfcoin/core4), using its
+On Windows, the preview node installer also installs `wrfcoin.exe` in
+`%LOCALAPPDATA%\Programs\WRFCoin Node\wrfcoin.exe`. On Linux and macOS, build
+the CLI from the [core4 source](https://github.com/wrfcoin/core4), using its
 Rust toolchain instructions. From the core4 repository root:
 
 ```bash
 cargo build --release -p wrfcoin_cli
 ```
 
-No prebuilt CLI binary is offered on this page. Follow the repository's CLI
-instructions and confirm the testnet chain/network configuration before use.
+No prebuilt Linux or macOS CLI binary is offered on this page. Follow the
+repository's CLI instructions and set `WRFCOIN_CHAIN_ID=888` and
+`WRFCOIN_NETWORK_ID=testnet` for the public testnet before sending.
 
 ## Weather stations
 
@@ -125,19 +130,21 @@ for documentation and capability boundaries.
 ## Verify what you download
 
 For the Android APK and Windows installer, compare the file's SHA-256 with the
-value shown on [wrfcoin.com/downloads](https://wrfcoin.com/downloads). When a
-GitHub release includes a `SHA256SUMS` file, run this command from the directory
-containing the download and its checksum file.
+value shown on [wrfcoin.com/downloads](https://wrfcoin.com/downloads) (or in
+[wrfcoin.com/downloads/SHA256SUMS](https://wrfcoin.com/downloads/SHA256SUMS)).
+If you downloaded both the file and `SHA256SUMS` into the same folder, run:
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-On macOS use `shasum -a 256 -c SHA256SUMS`. On Windows use
-`certutil -hashfile <file> SHA256` and compare the complete value with the
-published checksum. A matching hash checks bytes against the trusted checksum;
-it does not by itself establish who signed an APK. Use the signer information
-published with the release as well.
+On macOS use `shasum -a 256 -c SHA256SUMS`. To hash a single downloaded file
+without `SHA256SUMS` and compare the output with the website by eye, use
+`sha256sum <file>` on Linux, `shasum -a 256 <file>` on macOS, or
+`Get-FileHash <file> -Algorithm SHA256` (PowerShell) /
+`certutil -hashfile <file> SHA256` (Command Prompt) on Windows. A matching hash
+checks bytes against the trusted checksum; it does not by itself establish who
+signed an APK. Use the signer information published with the release as well.
 
 For a node, follow the join guide's source and snapshot verification steps.
 WRFCoin publishes no prebuilt node images to container registries; the node
@@ -149,4 +156,4 @@ not advertised as available here.
 If a checksum differs or a download seems suspicious, stop and email
 **security@wrfcoin.com**; see the [security policy](https://wrfcoin.com/security).
 
-*Linux and macOS platform status comes from the join guide.*
+*Linux and macOS platform status comes from the join guide. Reviewed 2026-12-29 against merged public sources and the 2026-12-21 manifest snapshot (not a live-network check).*

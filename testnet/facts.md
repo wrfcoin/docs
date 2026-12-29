@@ -1,9 +1,11 @@
 # Public testnet facts
 
-Launch briefing: **2026-10-22**; source and owner-plan review: **2026-10-19**; software availability updated **2026-10-31**. Not a live-network audit.
+Launch briefing: **2026-10-22**; source and owner-plan review: **2026-10-19**; software availability reviewed **2026-12-29** (against merged public sources and the 2026-12-21 manifest snapshot). Not a live-network audit.
+
+- **Chain identity:** public testnet chain ID **`888`**, network **`testnet`**, genesis hash `553a3758386d9631037d7469686acb4a121ced81dcf5cde256e2d05667c5f332` (published 2026-10-22), public seed `/dns4/seed.wrfcoin.com/tcp/9000/p2p/12D3KooWMM7ukbQrn4BH2SjSNvyvAW2SaKUkHmDRng9KnifgYeWr` (pinned in `infra/testnet/cut-pins.env`).
 
 - **Test assets:** testnet WRF has no monetary value, the network may reset, and no mainnet migration is promised ([quickstart](quickstart.md)).
-- **Releases:** [wrfcoin.com/downloads](https://wrfcoin.com/downloads) lists what is offered now. The Android APK there is signed with the WRFCoin release key and published with its SHA-256. The Windows node preview installer is published **unsigned** with a SHA-256 checksum, so Windows SmartScreen warns before it runs ([software availability](downloads.md)).
+- **Releases:** [wrfcoin.com/downloads](https://wrfcoin.com/downloads) lists what is offered now. In the 2026-12-21 manifest snapshot, the Android APK (`0.2.0-10`) is signed with the WRFCoin release key and published with its SHA-256, and the Windows node preview installer (`v888-windows-preview-12`, `0.12.0`) is published **unsigned** with a SHA-256 checksum, so Windows SmartScreen warns before it runs ([software availability](downloads.md)). Live serving status is not verified here.
 - **Platforms:** Linux and macOS join with Docker; only Linux x86_64 has join validation recorded, Intel Mac is supported and Apple Silicon joining is unvalidated. Windows uses a native preview installer, not WSL or Docker, and is not yet a validated join platform ([platform table](downloads.md#sync-node--docker-on-linux-and-macos)). Joining as a sync node needs no invite.
 - **Source history:** core4, backend, frontend, mobile, infra, smart-contracts and docs begin publicly with a filtered source snapshot to keep private operational and development records private, and subsequent development continues in those public repositories ([publication status](../STATUS.md#testnet-access)).
 - **Capabilities:** implemented code, partial integrations and experimental or planned capabilities are different categories, and source presence does not establish deployed availability ([implementation status](../STATUS.md)).

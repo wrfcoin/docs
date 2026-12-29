@@ -1,5 +1,7 @@
 # RTL-433 RF Sensor Data Integration
 
+> **Experimental developer reference — not part of the public testnet joining flow.** To connect a supported weather station or Android phone on Testnet 888, use the [public testnet quickstart](quickstart.md#4-connect-a-weather-station). The compose file and email/password API examples below are illustrative developer notes, not active self-service testnet instructions.
+
 ## Overview
 
 The RTL-433 integration enables WRFCoin nodes to ingest weather data from RF sensors (e.g., Acurite, Ambient Weather, Davis, Netatmo) using an RTL-SDR USB dongle and `rtl_433` software.

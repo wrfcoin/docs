@@ -23,10 +23,10 @@ Create a wallet with recovery words on the website or in the Android app, then u
 
 ### On the website
 
-1. Open <https://wrfcoin.com> and choose **Get started** from the menu. If the page offers a passkey first, open **Advanced: a wallet with a recovery phrase** for station rewards or forecasting.
+1. Open <https://wrfcoin.com>, choose **Get started** from the menu, and select **Create or open a wallet**. If the page offers a passkey first, open **Advanced: a wallet with a recovery phrase** for station rewards or forecasting.
 2. Choose **Create New Wallet**, or **Import Recovery Phrase** if you already have a wallet from the app.
 3. Set a **Browser password** (at least 8 characters) and confirm it. This password only encrypts the copy kept in this browser; it is not part of your recovery phrase and cannot recover the wallet if you lose the words.
-4. **Back up your recovery words.** Write down every word in order, confirm you have stored them outside the browser, and complete the word check.
+4. **Back up your recovery words.** Choose **Generate Recovery Words** (or **Review Backup** if importing). Write down every word in order, choose **I have written down my words**, type the words into **Verify your backup**, tick **I have stored my recovery words safely outside this browser.**, and continue.
 5. Choose **Save and Connect Wallet**. Next time, **Unlock Wallet** with your browser password.
 
 Clearing the browser's site data removes the browser copy. That is fine as long as you have your words: import them again.
@@ -51,11 +51,11 @@ The upgrade cannot be undone. Afterwards the account signs with two keys, and bo
 
 If the faucet is funded, you can claim testnet WRF to try transactions. Follow the limits and cooldown shown by the faucet. Check your wallet for confirmation if a request is pending.
 
-- **Website, passkey wallet:** open **Passkey wallet** from the menu and choose **Get test coins** there. You do not need a second wallet.
-- **Website, wallet with recovery words:** on the **Get started** page, scroll to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
+- **Website, passkey wallet:** open **Wallet** from the menu (or go to <https://wrfcoin.com/wallet#passkey>), open your passkey wallet, and choose **Get test coins** there. You do not need a second wallet.
+- **Website, wallet with recovery words:** open **Get started** from the menu, select **Create or open a wallet**, continue to **Fund Your Wallet** (the testnet faucet), answer the verification challenge, and claim. **Tokens Claimed!** confirms that the request was accepted.
 - **Android app:** open **Wallet → Get Testnet Tokens**, check that **Tokens will be sent to** shows your own address, tap **Request Testnet Tokens**, answer the challenge, then **Claim Tokens** once.
 
-Keep the transaction hash the faucet returns in case you need support. If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
+Keep the transaction hash the faucet returns privately (do not post it in public issues). If the page says the faucet is not funded, or a claim is pending or in cooldown, wait rather than claiming again.
 
 ## 3. Receive and send WRF
 
@@ -123,7 +123,7 @@ On **Linux or macOS**, use a computer that stays on with about 8 GB of RAM and D
 
 Running a sync node earns no testnet WRF. Check that your node reports chain ID **888** and genesis hash `0x553a3758386d9631037d7469686acb4a121ced81dcf5cde256e2d05667c5f332`.
 
-The public bootstrap is `/dns4/seed.wrfcoin.com/tcp/9000`. Verify the published chain 888 pins before joining. For peering trouble or an operator-provided fallback, open a **Node operator help** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). A snapshot is optional; verify its chain, genesis and manifest before use.
+The public bootstrap is `/dns4/seed.wrfcoin.com/tcp/9000/p2p/12D3KooWMM7ukbQrn4BH2SjSNvyvAW2SaKUkHmDRng9KnifgYeWr` (check `testnet/cut-pins.env` in `wrfcoin/infra` if updated). Verify the published chain 888 pins before joining. For peering trouble or an operator-provided fallback, open a **Node operator help** issue in [wrfcoin/testnet-support](https://github.com/wrfcoin/testnet-support/issues/new/choose). A snapshot is optional; verify its chain, genesis and manifest before use.
 
 ### See what your node is doing
 
@@ -141,8 +141,10 @@ does not establish that the node has caught up.
 Your node also serves a browser dashboard at
 `http://127.0.0.1:8556/dashboard`, on the same computer. It is in core4 main and
 in the Windows preview installer; a Docker node serves it once its locally built
-image includes it. Read [what each panel means](node-status.md), including which
-host values need an operator token.
+image includes it. On Windows, **Start → WRFCoin Node** (or **WRFCoin Node Status**)
+passes the operator token for the Host panel in the address fragment. Read
+[what each panel means](node-status.md), including where to find that token on
+Windows if you open the address directly.
 
 For Prometheus, the node exposes `GET /metrics` on its local API, subject to its
 configured access controls. Keep that API local; do not expose it publicly to
@@ -158,7 +160,7 @@ Check the network label first. If it is missing or the wallet and receipt show d
 | Pending upload | Check the last accepted reading and the station connection. Registration, upload, acceptance and any credit are separate. Leave the registration in place. |
 | Failed action | Identify which step failed. Check history and the error code before retrying. A failed status check leaves the original outcome unknown. Retry only after confirming rejection and correcting the cause. |
 
-- Use the [public Testnet tracker](https://github.com/wrfcoin/testnet-support/issues/new/choose) for general Testnet issues only. Mainnet support is unconfirmed. Share only the network, app version, approximate time, affected screen and a non-sensitive error code. Omit addresses, receipts, transaction hashes, station IDs and screenshots.
+- Use the [public Testnet tracker](https://github.com/wrfcoin/testnet-support/issues/new/choose) for general Testnet issues only. Mainnet support is unconfirmed. Share only the network, app version, approximate time, affected screen and a non-sensitive error code. Omit addresses, receipts, transaction hashes, station IDs and screenshots from public issues.
 - **Security problems:** email **security@wrfcoin.com** instead of opening a public issue. The policy is at <https://wrfcoin.com/security>. No bug bounty is promised.
 - **Documentation:** [wrfcoin/docs](https://github.com/wrfcoin/docs), starting with [Implementation status](../STATUS.md) for what is implemented, partial and planned.
 
@@ -170,4 +172,4 @@ If a page shows *unavailable*, *pending*, *loading* or a blank value, the site d
 
 ---
 
-*Last reviewed 2026-12-10. Forecast and help guidance updated 2026-12-17. See the [status matrix](../STATUS.md) for implementation status.*
+*Last reviewed 2026-12-29 against merged public docs, frontend and infra sources (not a live-network check). See the [status matrix](../STATUS.md) for implementation status.*
